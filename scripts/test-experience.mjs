@@ -165,11 +165,12 @@ async function verifyWorkGallery(visitor, { screenshots = false } = {}) {
   }
 }
 const architectureStops = [
-  { id: 'capture', label: 'Capture', fraction: 0.076 },
-  { id: 'route', label: 'Stream', fraction: 0.276 },
-  { id: 'store', label: 'State', fraction: 0.476 },
-  { id: 'process', label: 'Scale', fraction: 0.676 },
-  { id: 'deliver', label: 'Live', fraction: 0.876 },
+  { id: 'traffic', label: 'Traffic', fraction: 0.063 },
+  { id: 'balance', label: 'Balance', fraction: 0.23 },
+  { id: 'scale', label: 'Scale out', fraction: 0.397 },
+  { id: 'stream', label: 'Stream', fraction: 0.563 },
+  { id: 'state', label: 'State', fraction: 0.73 },
+  { id: 'live', label: 'Live', fraction: 0.897 },
 ]
 async function architectureTo(visitor, fraction) {
   await visitor.locator('#flight[data-enhanced="true"]').waitFor()
@@ -230,7 +231,7 @@ async function verifyArchitectureLayout(visitor) {
 async function verifyArchitectureReading(visitor, { fallback = false } = {}) {
   const section = visitor.locator('#flight')
   await visitor.locator('#flight[data-enhanced="false"]').waitFor()
-  assert.equal(await section.locator('.architecture-chapter:visible').count(), 5, 'The reading layout exposes all five chapters')
+  assert.equal(await section.locator('.architecture-chapter:visible').count(), architectureStops.length, 'The reading layout exposes every chapter')
   assert.equal(await section.getByRole('navigation', { name: 'Architecture chapters' }).count(), 0, 'Reading mode does not hide the story behind chapter controls')
   for (const { id } of architectureStops) {
     const chapter = section.locator('[data-architecture-step="' + id + '"]')
@@ -291,17 +292,17 @@ async function verifyArchitecture(visitor) {
   await visitor.waitForTimeout(400)
   assert.ok((await pixelDifference(still, await frame())) < 0.6, 'Pausing holds the sculpture still while chapter navigation remains available')
 
-  const processButton = visitor.locator('.architecture-navigation button[aria-controls="architecture-process"]')
+  const processButton = visitor.locator('.architecture-navigation button[aria-controls="architecture-stream"]')
   await processButton.focus()
   await visitor.keyboard.press('Enter')
-  await visitor.locator('#architecture[data-active="3"] [data-architecture-step="process"]').waitFor()
+  await visitor.locator('#architecture[data-active="3"] [data-architecture-step="stream"]').waitFor()
   assert.equal(await processButton.getAttribute('aria-current'), 'step', 'Keyboard activation selects the requested chapter')
   assert.ok(await processButton.evaluate((el) => document.activeElement === el), 'Chapter navigation preserves keyboard focus')
   await visitor.keyboard.press('Tab')
-  const deliverButton = visitor.locator('.architecture-navigation button[aria-controls="architecture-deliver"]')
+  const deliverButton = visitor.locator('.architecture-navigation button[aria-controls="architecture-state"]')
   assert.ok(await deliverButton.evaluate((el) => document.activeElement === el), 'Tab reaches the next chapter in order')
   await visitor.keyboard.press('Space')
-  await visitor.locator('#architecture[data-active="4"] [data-architecture-step="deliver"]').waitFor()
+  await visitor.locator('#architecture[data-active="4"] [data-architecture-step="state"]').waitFor()
   assert.equal(await visitor.locator('#flight').getByRole('link', { name: 'Inside TrackHRS' }).getAttribute('href'), '/work/trackhrs')
   await canvas.dispose()
 }

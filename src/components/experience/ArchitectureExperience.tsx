@@ -130,14 +130,14 @@ export default function ArchitectureExperience() {
             <h2 id="architecture-heading">Inside the architecture.</h2>
           </div>
           <p className="architecture-intro-note">
-            Real-time events.
+            Load balancing. Horizontal scale.
             <br />
-            Distributed systems. Horizontal scale.
+            Event streams. Real-time delivery.
           </p>
         </header>
 
         <div id="architecture" className="architecture-main" data-active={active}>
-          <ol className="architecture-story" aria-label="An event-driven system from client to distributed workers">
+          <ol className="architecture-story" aria-label="How a system scales from client traffic to real-time delivery">
             {architectureChapters.map((chapter, index) => (
               <li key={chapter.id} id={'architecture-' + chapter.id} className="architecture-chapter" data-architecture-step={chapter.id} tabIndex={-1} hidden={enhanced && index !== active}>
                 <p className="architecture-chapter-number">
@@ -153,7 +153,7 @@ export default function ArchitectureExperience() {
           <div className="architecture-visual">
             <ArchitectureSculpture progress={progress} paused={paused || reduced} registerDraw={registerDraw} onUnavailable={onUnavailable} onAnchor={onAnchor} />
             <p className="architecture-object" aria-hidden="true">
-              <span>{enhanced ? String(active + 1).padStart(2, '0') : '01—05'}</span>
+              <span>{enhanced ? String(active + 1).padStart(2, '0') : '01—06'}</span>
               {enhanced ? architectureChapters[active].object : 'The complete system'}
             </p>
             {!reduced && !unavailable && (
@@ -197,7 +197,7 @@ export default function ArchitectureExperience() {
           <Link href="/work/trackhrs">
             Inside TrackHRS <span aria-hidden="true">↗</span>
           </Link>
-          <span>{enhanced ? 'Scroll to follow the flow' : 'A simplified view of the activity journey'}</span>
+          <span>{enhanced ? 'Scroll to follow the flow' : 'A simplified view of a system under growth'}</span>
           <a href="#contact">
             Let’s build yours <span aria-hidden="true">↘</span>
           </a>

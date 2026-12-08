@@ -1,91 +1,119 @@
 import { useId } from 'react'
 
-/** The same five stations remain legible before WebGL loads or if it is unavailable. */
+const clients = [0, 1, 2, 3, 4, 5].map((i) => [70 + (i % 2) * 70, 280 + Math.floor(i / 2) * 110] as const)
+const pods = [0, 1, 2, 3, 4, 5, 6, 7].map((i) => [400 + (i % 2) * 86, 250 + Math.floor(i / 2) * 82] as const)
+const lanes = [300, 360, 420, 480]
+const workers = [270, 350, 430, 510]
+
+/** The same system, legible before WebGL loads or if it is unavailable. */
 export default function ArchitectureFallback() {
   const id = useId().replace(/:/g, '')
   return (
     <svg viewBox="0 0 1200 850" fill="none" aria-hidden="true" style={{ width: '100%', height: '100%', display: 'block' }}>
       <defs>
         <linearGradient id={`${id}-metal`} x1="0" y1="0" x2="1" y2="1">
-          <stop stopColor="#f0f3ff" />
-          <stop offset=".28" stopColor="#7c899c" />
-          <stop offset=".48" stopColor="#dce3f3" />
-          <stop offset="1" stopColor="#343d50" />
+          <stop stopColor="#e9eefb" />
+          <stop offset=".45" stopColor="#8794aa" />
+          <stop offset="1" stopColor="#3a4356" />
         </linearGradient>
         <linearGradient id={`${id}-graphite`} x1="0" y1="0" x2="1" y2="1">
-          <stop stopColor="#4d576a" />
-          <stop offset=".3" stopColor="#262e3d" />
-          <stop offset="1" stopColor="#11151e" />
-        </linearGradient>
-        <linearGradient id={`${id}-screen`} x1="0" y1="0" x2="1" y2="1">
-          <stop stopColor="#202e55" />
-          <stop offset="1" stopColor="#0b101c" />
+          <stop stopColor="#3b4456" />
+          <stop offset="1" stopColor="#151a24" />
         </linearGradient>
         <radialGradient id={`${id}-light`}>
-          <stop stopColor="#6777bc" stopOpacity=".2" />
+          <stop stopColor="#6777bc" stopOpacity=".18" />
           <stop offset="1" stopColor="#10131b" stopOpacity="0" />
         </radialGradient>
       </defs>
-      <ellipse cx="600" cy="420" rx="570" ry="390" fill={`url(#${id}-light)`} />
-      <ellipse cx="610" cy="680" rx="425" ry="85" fill="#05070c" opacity=".55" />
-      <path d="M130 430Q115 411 139 399L542 176Q572 159 607 174L1080 384Q1106 397 1087 421L690 716Q666 736 631 721L148 457Q132 449 130 430Z" fill={`url(#${id}-graphite)`} stroke="#535e73" strokeWidth="2" />
-      <path d="M130 430L130 458Q132 476 151 485L632 747Q664 762 691 742L1087 447Q1101 436 1098 409L1087 421L690 716Q666 736 631 721L148 457Q132 449 130 430Z" fill="#0d111b" stroke="#31394b" strokeWidth="2" />
-      <path d="M300 491C225 427 250 321 387 291S591 231 659 277S906 306 906 442S929 560 793 601" stroke="#59667e" strokeWidth="14" strokeLinecap="round" />
-      <path d="M300 487C225 423 250 317 387 287S591 227 659 273S906 302 906 438S929 556 793 597" stroke="#8fafff" strokeWidth="4" strokeLinecap="round" />
-      <g transform="translate(272 424)">
-        <path d="M-105-90Q-107-102-94-100L86-75Q97-73 100-59L115 65L-87 37Z" fill={`url(#${id}-metal)`} />
-        <path d="M-91-87L82-63L96 49L-76 25Z" fill={`url(#${id}-screen)`} />
-        <path d="M-65-63L56-46M-61-44L19-33M-58-25L60-9" stroke="#9ea9c2" strokeWidth="6" strokeLinecap="round" />
-        <path d="M-54-4L-12 2" stroke="#8faaff" strokeWidth="9" strokeLinecap="round" />
-        <path d="M-87 37L115 65L164 94Q166 103 153 106L-32 77L-94 48Z" fill={`url(#${id}-metal)`} />
-        <path d="M-64 45L98 68L128 85L-30 62Z" fill="#3e485e" />
-        <path d="M8 72L59 80L72 88L21 81Z" fill="#adb7c9" />
-      </g>
-      <g transform="translate(419 255)">
-        <ellipse cy="61" rx="74" ry="27" fill="#111722" stroke="#7b8aa5" strokeWidth="3" />
-        <path d="M-23 29L-19 59Q0 70 20 59L24 29" fill={`url(#${id}-metal)`} />
-        <ellipse rx="61" ry="79" transform="rotate(-16)" fill="#090e18" stroke={`url(#${id}-metal)`} strokeWidth="24" />
-        <ellipse rx="43" ry="59" transform="rotate(-16)" stroke="#8ca7ff" strokeWidth="3" />
-        <path d="M-16 4L-4 14L23-16" stroke="#c7d7ff" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
-      </g>
-      <g transform="translate(650 268)">
-        {[0, -27, -54].map((y) => (
-          <g key={y} transform={`translate(0 ${y})`}>
-            <path d="M-59-14V15C-59 40 59 40 59 15V-14" fill={`url(#${id}-metal)`} stroke="#374259" strokeWidth="2" />
-            <ellipse cy="-14" rx="59" ry="22" fill={`url(#${id}-graphite)`} stroke="#b9c7e0" strokeWidth="3" />
-            <path d="M-47 12Q0 30 47 12" stroke="#8da8ff" strokeWidth="3" />
-          </g>
+      <ellipse cx="600" cy="430" rx="600" ry="400" fill={`url(#${id}-light)`} />
+
+      {/* Request path: clients → load balancer → pods → partitions → workers */}
+      <g stroke="#8ea2ff" strokeOpacity=".45" strokeWidth="2">
+        {clients.map(([x, y], i) => (
+          <path key={'c' + i} d={`M${x + 28} ${y}Q${(x + 270) / 2} ${y - 60} 270 410`} />
+        ))}
+        {pods.map(([x, y], i) => (
+          <path key={'p' + i} d={`M300 410Q${(300 + x) / 2} ${y - 40} ${x - 28} ${y}`} />
         ))}
       </g>
-      <g transform="translate(883 393)">
-        {[
-          [-58, 16],
-          [2, -37],
-          [47, 45],
-        ].map(([x, y], i) => (
-          <g key={i} transform={`translate(${x} ${y})`}>
-            <path d="M-42-26L0-48L43-26L43 27L0 50L-42 27Z" fill={`url(#${id}-metal)`} stroke="#3b4760" strokeWidth="2" />
-            <path d="M-42-26L0-3L43-26M0-3V50" stroke="#8391a9" strokeWidth="2" />
-            <path d="M-21-26L0-37L22-26L0-14Z" fill={i === 1 ? '#a5bbff' : '#253450'} />
-            <path d="M-28 4L-12 13M-28 16L-12 25" stroke="#687fae" strokeWidth="4" strokeLinecap="round" />
-          </g>
+      <g stroke="#b4a6ff" strokeOpacity=".45" strokeWidth="2">
+        {pods.map(([x, y], i) => (
+          <path key={'k' + i} d={`M${x + 28} ${y}Q${(x + 620) / 2} ${y - 30} 620 ${lanes[i % 4]}`} />
+        ))}
+        {lanes.map((y, i) => (
+          <path key={'w' + i} d={`M820 ${y}Q850 ${(y + workers[i]) / 2 - 20} 880 ${workers[i]}`} />
         ))}
       </g>
-      <g transform="translate(765 546)">
-        <path d="M-105-78Q-110-94-93-95L103-69Q115-67 117-51L122 67Q123 81 109 79L-92 51Q-102 49-103 36Z" fill={`url(#${id}-metal)`} />
-        <path d="M-90-78L100-53L105 58L-88 32Z" fill={`url(#${id}-screen)`} />
-        <path d="M-69-56L2-47" stroke="#dbe3f7" strokeWidth="6" strokeLinecap="round" />
-        <path d="M-63 11L-64-12M-31 15V-24M1 20V-11M33 24V-34M65 29V-17" stroke="#829eff" strokeWidth="16" strokeLinecap="round" />
-        <path d="M-11 62L-8 96L38 103L35 69" fill={`url(#${id}-metal)`} />
-        <path d="M-49 101L32 113L80 100L0 90Z" fill={`url(#${id}-graphite)`} stroke="#72829d" strokeWidth="2" />
+      {/* Realtime path back to every client */}
+      <path d="M1090 330C960 40 260 40 110 250" stroke="#7fdcff" strokeOpacity=".55" strokeWidth="2.5" strokeDasharray="6 8" />
+      <path d="M1090 330C980 90 300 90 180 360" stroke="#7fdcff" strokeOpacity=".35" strokeWidth="2" strokeDasharray="6 8" />
+
+      {clients.map(([x, y], i) => (
+        <g key={i} transform={`translate(${x} ${y})`}>
+          <rect x="-30" y="-22" width="60" height="40" rx="6" fill={`url(#${id}-metal)`} />
+          <rect x="-25" y="-17" width="50" height="30" rx="3" fill="#121b3a" />
+        </g>
+      ))}
+
+      <g transform="translate(285 410)">
+        <circle r="46" fill={`url(#${id}-graphite)`} stroke="#59667e" strokeWidth="2" />
+        <circle r="30" stroke="#c6cfde" strokeWidth="6" />
+        <circle r="10" fill="#6276ed" />
       </g>
+
+      <rect x="350" y="200" width="186" height="360" rx="14" fill="#1b2130" stroke="#5a6cc0" strokeDasharray="8 6" />
+      {pods.map(([x, y], i) => (
+        <g key={i} transform={`translate(${x} ${y})`}>
+          <rect x="-30" y="-26" width="60" height="52" rx="9" fill={`url(#${id}-graphite)`} stroke="#6b7891" />
+          <rect x="-20" y="4" width={12 + (i % 3) * 8} height="5" rx="2.5" fill="#8ea2ff" />
+        </g>
+      ))}
+
+      <rect x="610" y="270" width="220" height="240" rx="14" fill={`url(#${id}-graphite)`} stroke="#535e73" />
+      {lanes.map((y) => (
+        <g key={y}>
+          <rect x="628" y={y - 16} width="188" height="32" rx="6" fill="#0b101c" />
+          {[0, 1, 2, 3, 4].map((k) => (
+            <rect key={k} x={640 + k * 34} y={y - 9} width="22" height="18" rx="4" fill="#b4a6ff" opacity={0.45 + k * 0.1} />
+          ))}
+        </g>
+      ))}
+
+      {workers.map((y, i) => (
+        <g key={i} transform={`translate(905 ${y})`}>
+          <rect x="-26" y="-28" width="52" height="56" rx="9" fill={`url(#${id}-graphite)`} stroke="#6b7891" />
+          <circle cy="-36" r="12" stroke="#6276ed" strokeWidth="4" />
+        </g>
+      ))}
+
+      <g transform="translate(1090 360)">
+        <circle r="44" fill={`url(#${id}-graphite)`} stroke="#59667e" strokeWidth="2" />
+        <circle r="64" stroke="#7fdcff" strokeOpacity=".35" />
+        <circle r="86" stroke="#7fdcff" strokeOpacity=".18" />
+        <rect x="-10" y="-34" width="20" height="56" rx="10" fill={`url(#${id}-metal)`} />
+      </g>
+
+      {/* State tier */}
+      <g stroke="#5fe0c8" strokeOpacity=".5" strokeWidth="2">
+        <path d="M905 540Q820 640 760 700" />
+        <path d="M720 715Q640 740 600 730" />
+        <path d="M800 715Q880 740 920 730" />
+      </g>
+      <path d="M443 560Q440 640 420 690" stroke="#eef2ff" strokeOpacity=".45" strokeWidth="2" />
       {[
-        [300, 490],
-        [521, 260],
-        [798, 301],
-        [901, 515],
-      ].map(([x, y], index) => (
-        <circle key={index} cx={x} cy={y} r="7" fill="#d8e5ff" stroke="#708fff" strokeWidth="4" />
+        [420, 720, '#e0605a'],
+        [760, 715, '#3fbfa8'],
+        [600, 745, '#3fbfa8'],
+        [930, 745, '#3fbfa8'],
+      ].map(([x, y, accent], i) => (
+        <g key={i} transform={`translate(${x} ${y})`}>
+          {[0, -22].map((dy) => (
+            <g key={dy} transform={`translate(0 ${dy})`}>
+              <path d="M-40-8V10C-40 26 40 26 40 10V-8" fill={`url(#${id}-metal)`} />
+              <ellipse cy="-8" rx="40" ry="14" fill={`url(#${id}-graphite)`} stroke={accent as string} strokeWidth="2" />
+            </g>
+          ))}
+        </g>
       ))}
     </svg>
   )

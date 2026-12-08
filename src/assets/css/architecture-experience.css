@@ -11,7 +11,7 @@
   overflow: clip;
 }
 .architecture-experience[data-enhanced='true'] {
-  height: 560svh;
+  height: 680svh;
 }
 .architecture-experience[data-enhanced='true'] .architecture-viewport {
   position: sticky;
@@ -227,7 +227,7 @@
   padding: 0;
   margin: 0;
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(6, 1fr);
 }
 .architecture-navigation button {
   width: 100%;
