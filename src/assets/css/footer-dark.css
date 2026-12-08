@@ -1,0 +1,361 @@
+/* The closing invitation and both footer variants share one readable dark palette. */
+.exp-footer,
+.studio-footer {
+  --footer-ink: #f0f1f6;
+  --footer-secondary: #b1b7c7;
+  --footer-rule: #303440;
+  --footer-accent: #b3bfff;
+  --portfolio-ink: var(--footer-ink);
+  --portfolio-muted: var(--footer-secondary);
+  --portfolio-line: var(--footer-rule);
+  --portfolio-blue: var(--footer-accent);
+  background: #101116;
+  color: var(--footer-ink);
+  border-color: var(--footer-rule);
+}
+
+.exp-footer {
+  padding: clamp(48px, 6vw, 96px) clamp(22px, 5vw, 80px) 24px;
+  border-top: 1px solid var(--footer-rule);
+  isolation: isolate;
+}
+.exp-footer .exp-footer-details {
+  align-items: flex-end;
+  gap: 28px 40px;
+  padding-bottom: clamp(40px, 5vw, 76px);
+}
+.exp-footer .exp-footer-email {
+  gap: 14px;
+  min-width: 0;
+}
+.exp-footer .exp-footer-email > span {
+  color: var(--footer-secondary);
+  font-size: 12px;
+  line-height: 1.5;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+.exp-footer .exp-footer-email > a {
+  color: var(--footer-ink);
+  font-size: clamp(18px, 2.1vw, 30px);
+  font-weight: 450;
+  letter-spacing: -0.035em;
+  line-height: 1.4;
+  min-height: 44px;
+  gap: 16px;
+}
+.exp-footer .exp-footer-email > a svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+.exp-footer .exp-footer-call,
+.exp-footer .exp-footer-socials a {
+  color: var(--footer-ink);
+  font-size: 14px;
+  line-height: 1.5;
+  min-height: 44px;
+}
+.exp-footer .exp-footer-call {
+  border-bottom: 1px solid #6f7894;
+}
+.exp-footer .exp-footer-socials {
+  flex-wrap: wrap;
+  gap: 16px 28px;
+}
+.exp-footer .exp-footer-socials svg,
+.exp-footer .exp-footer-call svg {
+  color: var(--footer-accent);
+}
+.exp-footer .exp-footer-signature {
+  color: #e4e7f0;
+  border-color: var(--footer-rule);
+  padding: clamp(22px, 3vw, 44px) 0 clamp(10px, 2vw, 28px);
+  font-size: clamp(44px, 15.2vw, 260px);
+  line-height: 1.02;
+  letter-spacing: -0.075em;
+}
+.exp-footer .footer-signature-mark {
+  color: var(--footer-accent);
+  transform-origin: center;
+  display: inline-block;
+  flex-shrink: 0;
+}
+.exp-footer .exp-footer-bottom {
+  border-color: var(--footer-rule);
+  color: var(--footer-secondary);
+  font-size: 12px;
+  line-height: 1.6;
+  gap: 16px 28px;
+  margin-top: 16px;
+  padding-top: 18px;
+}
+.exp-footer .exp-footer-bottom > nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+.exp-footer .exp-footer-bottom :is(a, button),
+.studio-footer .studio-footer-bottom :is(a, button) {
+  color: var(--footer-secondary);
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font: inherit;
+  cursor: pointer;
+}
+.exp-footer :is(a, button),
+.studio-footer :is(a, button) {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+  transition: color 180ms ease;
+}
+.exp-footer :is(a, button):hover,
+.studio-footer :is(a, button):hover {
+  color: var(--footer-accent);
+}
+.exp-footer :is(a, button):focus-visible,
+.studio-footer :is(a, button):focus-visible,
+.studio-contact a:focus-visible {
+  outline: 2px solid #b3bfff;
+  outline-offset: 5px;
+  border-radius: 2px;
+}
+
+.studio-footer {
+  padding-block: clamp(50px, 6vw, 90px) 22px;
+  border-top: 1px solid var(--footer-rule);
+}
+.studio-footer .studio-footer-main {
+  gap: 48px 70px;
+  padding-bottom: clamp(44px, 5vw, 76px);
+}
+.studio-footer .studio-footer-wordmark,
+.studio-footer .studio-footer-wordmark .logo-wordmark {
+  color: var(--footer-ink);
+}
+.studio-footer .studio-footer-wordmark .logo-wordmark {
+  font-size: clamp(42px, 5vw, 72px);
+  line-height: 1.1;
+  font-weight: 550;
+  letter-spacing: -0.065em;
+}
+.studio-footer .studio-logo-dot {
+  color: var(--footer-accent);
+}
+.studio-footer .studio-footer-brand > p {
+  color: var(--footer-secondary);
+  font-size: 15px;
+  line-height: 1.6;
+  max-width: 35ch;
+  margin-top: 20px;
+}
+.studio-footer .studio-footer-links {
+  gap: clamp(36px, 5vw, 92px);
+}
+.studio-footer .studio-footer-links nav > span {
+  color: var(--footer-secondary);
+  margin-bottom: 14px;
+  letter-spacing: 0.09em;
+  font-size: 11px;
+}
+.studio-footer .studio-footer-links a {
+  color: var(--footer-ink);
+  font-size: 15px;
+  min-height: 44px;
+  gap: 14px;
+}
+.studio-footer .studio-footer-links a svg {
+  color: #b3bdd6;
+}
+.studio-footer .studio-footer-links a:hover {
+  color: var(--footer-accent);
+}
+.studio-footer .studio-footer-bottom {
+  border-color: var(--footer-rule);
+  color: var(--footer-secondary);
+  font-size: 12px;
+  gap: 16px 26px;
+  padding-top: 20px;
+}
+.studio-footer .studio-footer-bottom p {
+  margin: 0;
+}
+
+/* This invitation is adjacent to the inner-page footer, not the contact form. */
+.studio-contact {
+  background: #101116;
+  color: #f0f1f6;
+  padding-block: clamp(44px, 5vw, 72px) clamp(64px, 7vw, 112px);
+}
+.studio-contact .studio-contact-topline {
+  border-color: #303440;
+}
+.studio-contact .eyebrow,
+.studio-contact .studio-contact-availability {
+  color: #b1b7c7;
+}
+.studio-contact .studio-contact-availability > span {
+  background: #b3bfff;
+}
+.studio-contact h2 {
+  color: #f0f1f6;
+}
+.studio-contact .studio-contact-copy > p {
+  color: #b8becd;
+  line-height: 1.65;
+}
+.studio-contact .studio-contact-button {
+  color: #fff;
+  background: #4254ed;
+  border: 1px solid #6473f4;
+}
+.studio-contact .studio-contact-button:hover {
+  color: #fff;
+  background: #5365ff;
+}
+.studio-contact .studio-call-link {
+  color: #e4e7f0;
+  text-decoration-color: #7e89a6;
+}
+.studio-contact .studio-call-link:hover {
+  color: #b3bfff;
+  text-decoration-color: #b3bfff;
+}
+
+/* No-JS and browsers without scroll timelines keep the fully visible baseline.
+   Inner-page footers already use InnerPageMotion; Home gets a small CSS entrance. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .exp-footer .footer-reveal {
+      animation: footer-arrival 1s linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+    .exp-footer .footer-signature-mark {
+      animation: footer-mark-turn 1s linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+    .exp-footer .footer-reveal:focus-within {
+      animation: none;
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+@keyframes footer-arrival {
+  from {
+    opacity: 0.8;
+    transform: translate3d(0, 20px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+@keyframes footer-mark-turn {
+  from {
+    transform: rotate(-30deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+@media (max-width: 900px) {
+  .exp-footer .exp-footer-details {
+    gap: 20px 36px;
+  }
+  .exp-footer .exp-footer-email {
+    flex-basis: 100%;
+  }
+  .exp-footer .exp-footer-bottom {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .studio-footer .studio-footer-main {
+    gap: 44px;
+  }
+}
+@media (max-width: 600px) {
+  .exp-footer {
+    padding: 42px 6vw 22px;
+  }
+  .exp-footer .exp-footer-details {
+    align-items: flex-start;
+    padding-bottom: 34px;
+    gap: 20px;
+  }
+  .exp-footer .exp-footer-email > a {
+    font-size: clamp(17px, 4.8vw, 24px);
+    gap: 12px;
+  }
+  .exp-footer .exp-footer-email > a svg {
+    width: 17px;
+    height: 17px;
+  }
+  .exp-footer .exp-footer-call {
+    width: fit-content;
+  }
+  .exp-footer .exp-footer-socials {
+    flex-basis: 100%;
+    gap: 28px;
+  }
+  .exp-footer .exp-footer-signature {
+    font-size: 14.9vw;
+    padding-top: 26px;
+    padding-bottom: 12px;
+  }
+  .exp-footer .exp-footer-bottom {
+    flex-direction: column;
+    gap: 8px;
+  }
+  .exp-footer .exp-footer-bottom > nav {
+    gap: 2px 20px;
+  }
+  .studio-footer {
+    padding-block: 48px 22px;
+  }
+  .studio-footer .studio-footer-main {
+    flex-direction: column;
+    gap: 38px;
+    padding-bottom: 38px;
+  }
+  .studio-footer .studio-footer-links {
+    width: 100%;
+    gap: 34px;
+  }
+  .studio-footer .studio-footer-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .studio-contact {
+    padding-block: 42px 64px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .exp-footer *,
+  .studio-footer *,
+  .studio-contact :is(a, svg) {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@media print {
+  .exp-footer,
+  .studio-footer,
+  .studio-contact {
+    background: #fff;
+    color: #111;
+  }
+  .exp-footer *,
+  .studio-footer *,
+  .studio-contact :is(h2, p, a, span) {
+    color: #111 !important;
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+}

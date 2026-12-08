@@ -1,0 +1,519 @@
+.architecture-experience {
+  --architecture-progress: 0;
+  position: relative;
+  background: #0d0f14;
+  color: #f0f1f6;
+  isolation: isolate;
+  scroll-margin-top: 0;
+}
+.architecture-viewport {
+  padding: max(110px, var(--architecture-nav-clearance, 110px)) 5vw 28px;
+  overflow: clip;
+}
+.architecture-experience[data-enhanced='true'] {
+  height: 560svh;
+}
+.architecture-experience[data-enhanced='true'] .architecture-viewport {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+.architecture-intro {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 32px;
+  flex-shrink: 0;
+}
+.architecture-eyebrow {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  margin-bottom: 18px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #adb5c8;
+}
+.architecture-eyebrow > span {
+  width: 5px;
+  height: 5px;
+  background: #9baaff;
+  border-radius: 50%;
+}
+.experience-page .architecture-intro h2 {
+  color: #f0f1f6;
+  font-size: clamp(36px, 4.2vw, 76px);
+  font-weight: 450;
+  letter-spacing: -0.055em;
+  line-height: 1.02;
+  margin: 0;
+}
+.architecture-intro h2 span {
+  color: #8e96ab;
+}
+.architecture-intro-note {
+  color: #a4abbd;
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0 0 6px;
+}
+.architecture-main {
+  display: grid;
+  grid-template-columns: minmax(240px, 0.72fr) minmax(0, 1.7fr);
+  gap: 3vw;
+  align-items: start;
+  margin: 36px 0;
+}
+.architecture-experience[data-enhanced='true'] .architecture-main {
+  flex: 1;
+  min-height: 0;
+  margin: 10px 0 20px;
+  align-items: stretch;
+}
+.architecture-story {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  align-self: center;
+}
+.architecture-chapter {
+  padding: 28px 0;
+}
+.architecture-chapter + .architecture-chapter {
+  border-top: 1px solid #ffffff1c;
+}
+.architecture-experience[data-enhanced='true'] .architecture-chapter {
+  padding: 0;
+  border: 0;
+}
+.architecture-chapter-number {
+  font-family: var(--font-mono, ui-monospace), monospace;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  color: #a3acc4;
+  margin: 0 0 20px;
+}
+.architecture-chapter-number > span {
+  color: #b4bfff;
+  margin-right: 9px;
+}
+.experience-page .architecture-chapter h3 {
+  color: #f0f1f6;
+  font-size: clamp(27px, 2.45vw, 43px);
+  font-weight: 450;
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+  max-width: 15ch;
+  margin: 0 0 18px;
+  text-wrap: balance;
+}
+.architecture-detail {
+  max-width: 34ch;
+  font-size: clamp(14px, 1.06vw, 18px);
+  line-height: 1.55;
+  color: #b0b6c6;
+  margin: 0;
+}
+.architecture-technology {
+  font-size: 10px;
+  letter-spacing: 0.075em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: #7f8dab;
+  margin: 24px 0 0;
+}
+.architecture-visual {
+  position: sticky;
+  top: 110px;
+  min-height: 440px;
+  height: min(66vw, 640px);
+  border-radius: 24px;
+  overflow: hidden;
+  isolation: isolate;
+  background: #0b0d12;
+}
+.architecture-experience[data-enhanced='true'] .architecture-visual {
+  position: relative;
+  top: auto;
+  height: 100%;
+  min-height: 0;
+}
+.architecture-sculpture {
+  position: absolute;
+  inset: 0;
+  touch-action: pan-y pinch-zoom;
+}
+.architecture-object {
+  position: absolute;
+  z-index: 1;
+  left: 22px;
+  top: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #c2c8d6;
+  font-size: 11px;
+  margin: 0;
+  pointer-events: none;
+}
+.architecture-object > span {
+  color: #9faeff;
+  font-size: 10px;
+  font-family: var(--font-mono, ui-monospace), monospace;
+}
+.architecture-connection {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+}
+.architecture-connection path {
+  fill: none;
+  stroke: #9eafe0;
+  stroke-width: 1;
+  stroke-opacity: 0.65;
+}
+.architecture-connection circle {
+  fill: #101521;
+  stroke: #b6c4fa;
+  stroke-width: 1;
+}
+.architecture-connection .architecture-connection-start {
+  fill: #b6c4fa;
+  stroke: none;
+}
+.architecture-connection text {
+  fill: #dce3ff;
+  font:
+    9px var(--font-mono, ui-monospace),
+    monospace;
+}
+.architecture-experience:not([data-enhanced='true']) .architecture-connection {
+  display: none;
+}
+.architecture-pause {
+  position: absolute;
+  bottom: 18px;
+  right: 18px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid #ffffff40;
+  background: #0b0d12b3;
+  color: #f0f1f6;
+  font-size: 16px;
+  cursor: pointer;
+  z-index: 2;
+}
+.architecture-pause:hover {
+  background: #394bc7;
+}
+.architecture-navigation {
+  position: relative;
+  flex-shrink: 0;
+}
+.architecture-navigation ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+}
+.architecture-navigation button {
+  width: 100%;
+  display: flex;
+  gap: 13px;
+  align-items: center;
+  padding: 16px 0 20px;
+  min-height: 48px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  color: #7f879c;
+  font-size: 13px;
+  text-align: left;
+}
+.architecture-navigation button[aria-current='step'],
+.architecture-navigation button:hover {
+  color: #f4f5fa;
+}
+.architecture-nav-number {
+  font-size: 10px;
+  font-family: var(--font-mono, ui-monospace), monospace;
+}
+.architecture-nav-dot {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #9eaeff;
+  opacity: 0;
+}
+.architecture-navigation button[aria-current='step'] .architecture-nav-dot {
+  opacity: 1;
+}
+.architecture-progress-track {
+  position: absolute;
+  height: 1px;
+  background: #ffffff21;
+  bottom: 0;
+  width: 100%;
+}
+.architecture-progress-track > span {
+  display: block;
+  height: 100%;
+  background: #a3b3ff;
+  transform-origin: left;
+  transform: scaleX(var(--architecture-progress));
+}
+.architecture-footnote {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-top: 22px;
+  flex-shrink: 0;
+  font-size: 11px;
+  color: #8791a8;
+}
+.architecture-footnote a {
+  color: #d6dbea;
+}
+.architecture-footnote a > span {
+  margin-left: 10px;
+  color: #a9b5ef;
+}
+.architecture-footnote a:hover {
+  color: #b9c5ff;
+}
+.architecture-experience :is(a, button):focus-visible {
+  outline: 2px solid #abb9ff;
+  outline-offset: 5px;
+}
+
+@media (min-width: 701px) {
+  .architecture-experience[data-enhanced='true'] .architecture-main {
+    display: block;
+    position: relative;
+    margin: 8px 0 4px;
+  }
+  .architecture-experience[data-enhanced='true'] .architecture-visual {
+    position: absolute;
+    inset: 0 0 0 32%;
+    width: auto;
+    border-radius: 0;
+    background: transparent;
+  }
+  .architecture-experience[data-enhanced='true'] .architecture-sculpture {
+    mask-image: linear-gradient(90deg, transparent, #000 4%);
+  }
+  .architecture-experience[data-enhanced='true'] .architecture-story {
+    position: absolute;
+    z-index: 2;
+    left: 0;
+    top: 50%;
+    bottom: auto;
+    transform: translateY(-40%);
+    width: min(30%, 380px);
+    padding: 24px 24px 0 0;
+    background: none;
+    text-shadow: 0 2px 18px #0d0f14;
+  }
+  .architecture-experience[data-enhanced='true'] .architecture-object {
+    left: auto;
+    right: 22px;
+  }
+  .experience-page .architecture-experience[data-enhanced='true'] .architecture-intro h2 {
+    font-size: clamp(36px, 3.6vw, 60px);
+  }
+  .experience-page .architecture-experience[data-enhanced='true'] .architecture-chapter h3 {
+    font-size: clamp(25px, 2.2vw, 38px);
+  }
+}
+@media (max-width: 900px) {
+  .architecture-viewport {
+    padding: max(100px, var(--architecture-nav-clearance, 100px)) 5vw 24px;
+  }
+  .architecture-intro-note {
+    display: none;
+  }
+  .architecture-main {
+    grid-template-columns: minmax(220px, 0.85fr) minmax(0, 1.3fr);
+    gap: 2vw;
+  }
+  .experience-page .architecture-intro h2 {
+    font-size: 40px;
+  }
+  .experience-page .architecture-chapter h3 {
+    font-size: 28px;
+  }
+  .architecture-detail {
+    font-size: 14px;
+  }
+}
+@media (max-width: 700px) {
+  .architecture-viewport {
+    padding: max(96px, var(--architecture-nav-clearance, 96px)) 6vw 25px;
+  }
+  .architecture-eyebrow {
+    font-size: 9px;
+    margin-bottom: 12px;
+  }
+  .experience-page .architecture-intro h2 {
+    font-size: clamp(31px, 8.6vw, 47px);
+  }
+  .architecture-main {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .architecture-experience[data-enhanced='true'] .architecture-main {
+    margin-top: 20px;
+    margin-bottom: 4px;
+    gap: 14px;
+  }
+  .architecture-story {
+    width: 100%;
+  }
+  .architecture-experience[data-enhanced='true'] .architecture-story {
+    flex-shrink: 0;
+  }
+  .architecture-chapter-number {
+    font-size: 9px;
+    margin-bottom: 9px;
+  }
+  .experience-page .architecture-chapter h3 {
+    font-size: 24px;
+    max-width: 23ch;
+    margin-bottom: 10px;
+    text-wrap: initial;
+  }
+  .architecture-detail {
+    font-size: 13px;
+    line-height: 1.45;
+    max-width: 44ch;
+  }
+  .architecture-technology {
+    font-size: 8px;
+    margin-top: 12px;
+  }
+  .architecture-visual {
+    position: relative;
+    top: auto;
+    width: 100%;
+    height: 70vw;
+    min-height: 250px;
+    order: -1;
+  }
+  .architecture-experience[data-enhanced='true'] .architecture-visual {
+    order: -1;
+    flex: 1;
+    height: auto;
+    min-height: 200px;
+    border-radius: 0;
+  }
+  .architecture-object {
+    left: 14px;
+    top: 14px;
+    font-size: 9px;
+  }
+  .architecture-pause {
+    right: 10px;
+    bottom: 10px;
+  }
+  .architecture-navigation button {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+    padding: 10px 0 14px;
+    font-size: 11px;
+  }
+  .architecture-nav-number {
+    font-size: 9px;
+  }
+  .architecture-nav-dot {
+    display: none;
+  }
+  .architecture-footnote {
+    margin-top: 18px;
+    font-size: 10px;
+  }
+  .architecture-footnote > span {
+    display: none;
+  }
+  .architecture-connection {
+    display: none;
+  }
+}
+@media (min-height: 680px) and (max-height: 780px) {
+  .architecture-experience[data-enhanced='true'] .architecture-viewport {
+    padding-top: max(105px, var(--architecture-nav-clearance, 105px));
+    padding-bottom: 18px;
+  }
+  .architecture-experience[data-enhanced='true'] .architecture-eyebrow {
+    margin-bottom: 8px;
+  }
+  .architecture-experience[data-enhanced='true'] .architecture-intro h2 {
+    font-size: 34px;
+  }
+  .architecture-experience[data-enhanced='true'] .architecture-technology {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .architecture-experience *,
+  .architecture-experience *::before,
+  .architecture-experience *::after {
+    scroll-behavior: auto;
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@media print {
+  .architecture-experience {
+    height: auto !important;
+    background: white;
+    color: black;
+  }
+  .architecture-viewport {
+    position: static !important;
+    height: auto !important;
+    padding: 30px 0;
+  }
+  .architecture-main {
+    display: block;
+  }
+  .architecture-experience[data-enhanced='true'] .architecture-story {
+    position: static;
+    width: auto;
+    padding: 0;
+    background: none;
+    text-shadow: none;
+    transform: none;
+  }
+  .architecture-experience .architecture-chapter[hidden] {
+    display: block;
+  }
+  .architecture-visual,
+  .architecture-connection,
+  .architecture-navigation,
+  .architecture-intro-note {
+    display: none;
+  }
+  .experience-page .architecture-experience :is(h2, h3, p, a, span) {
+    color: black;
+  }
+  .architecture-chapter {
+    padding-block: 20px !important;
+  }
+}

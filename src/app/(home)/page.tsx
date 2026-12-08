@@ -1,3 +1,4 @@
+import ArchitectureExperience from '@/components/experience/ArchitectureExperience'
 import ExperienceHero from '@/components/experience/ExperienceHero'
 import ExperienceMotion from '@/components/experience/ExperienceMotion'
 import ProjectJourney from '@/components/experience/ProjectJourney'
@@ -57,7 +58,7 @@ export default function Page() {
           ))}
         </ul>
       </section>
-      <ExperienceHero finale />
+      <ArchitectureExperience />
     </ExperienceMotion>
   )
 }

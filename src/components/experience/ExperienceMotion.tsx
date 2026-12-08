@@ -29,7 +29,7 @@ export default function ExperienceMotion({ children }: { children: React.ReactNo
     }
     // A link or keyboard navigation owns the next position, even midway through a wheel glide.
     const stopAtLink = (event: MouseEvent) => {
-      if (event.target instanceof Element && event.target.closest('a[href^="#"]')) scroll.reset()
+      if (event.target instanceof Element && event.target.closest('a[href^="#"], [data-scroll-jump]')) scroll.reset()
     }
     const stopAtKey = (event: KeyboardEvent) => {
       if (['Home', 'End', 'PageUp', 'PageDown', 'ArrowUp', 'ArrowDown', ' '].includes(event.key)) scroll.reset()
@@ -95,12 +95,12 @@ export default function ExperienceMotion({ children }: { children: React.ReactNo
       viewportHeight = 1
     const header = document.querySelector<HTMLElement>('.exp-nav-home')
     const colors = [
-      [247, 240, 230],
-      [250, 226, 208],
-      [233, 226, 242],
-      [220, 230, 249],
-      [220, 234, 223],
-      [229, 226, 246],
+      [16, 17, 22],
+      [17, 19, 26],
+      [20, 23, 32],
+      [15, 17, 23],
+      [17, 20, 28],
+      [13, 15, 20],
     ]
     let stops: number[] = []
     let practiceY = 0

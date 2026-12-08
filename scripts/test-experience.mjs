@@ -10,22 +10,6 @@ const page = await browser.newPage({ viewport: { width: 1440, height: 960 }, red
 const errors = []
 page.on('pageerror', (e) => errors.push(e.message))
 await page.route('**/*googletagmanager.com/**', (route) => route.abort())
-await page.addInitScript(() => {
-  // Read the camera sent to the shader independently of the story captions and scroll state.
-  const gl = WebGL2RenderingContext.prototype
-  const getUniform = gl.getUniformLocation
-  const upload = gl.uniformMatrix4fv
-  const views = new WeakSet()
-  gl.getUniformLocation = function (program, name) {
-    const location = getUniform.call(this, program, name)
-    if (location && name === 'viewMatrix') views.add(location)
-    return location
-  }
-  gl.uniformMatrix4fv = function (location, transpose, m, ...extra) {
-    if (views.has(location)) this.canvas.__testCameraZ = -(m[8] * m[12] + m[9] * m[13] + m[10] * m[14])
-    return upload.call(this, location, transpose, m, ...extra)
-  }
-})
 const shot = (name) => page.screenshot({ path: output + '/' + name + '.png' })
 const wait = (ms) => page.waitForTimeout(ms)
 const waitForPosition = async (visitor, target) => {
@@ -180,20 +164,23 @@ async function verifyWorkGallery(visitor, { screenshots = false } = {}) {
     if (screenshots) await visitor.screenshot({ path: output + '/project-' + project.slug + '.png' })
   }
 }
-async function flyTo(visitor, leg, fraction) {
-  const split = await visitor.locator('#flight').evaluate((section) => {
-    const stage = section.querySelector('.film-viewport')
-    return (2.7 * stage.offsetHeight) / (section.offsetHeight - stage.offsetHeight)
-  })
-  const p = leg === 'approach' ? split * fraction : split + (1 - split) * fraction
-  await wheelStage(visitor, '#flight', '.film-viewport', p)
+const architectureStops = [
+  { id: 'capture', label: 'Capture', fraction: 0.076 },
+  { id: 'route', label: 'Stream', fraction: 0.276 },
+  { id: 'store', label: 'State', fraction: 0.476 },
+  { id: 'process', label: 'Scale', fraction: 0.676 },
+  { id: 'deliver', label: 'Live', fraction: 0.876 },
+]
+async function architectureTo(visitor, fraction) {
+  await visitor.locator('#flight[data-enhanced="true"]').waitFor()
+  await wheelStage(visitor, '#flight', '.architecture-viewport', fraction)
 }
-async function waitForFlightRenderer(visitor) {
+async function waitForArchitectureRenderer(visitor) {
   try {
-    await visitor.locator('#flight [data-renderer="webgl"]').waitFor({ timeout: 20000 })
+    await visitor.locator('#flight .architecture-sculpture[data-renderer="webgl"]').waitFor({ timeout: 20000 })
   } catch (error) {
     const details = await visitor.locator('#flight').evaluate((el) => {
-      const stage = el.querySelector('.film-stage'),
+      const stage = el.querySelector('.architecture-visual'),
         canvas = el.querySelector('canvas')
       return {
         y: scrollY,
@@ -206,47 +193,116 @@ async function waitForFlightRenderer(visitor) {
         canvas: canvas && [canvas.width, canvas.height, getComputedStyle(canvas).visibility],
       }
     })
-    throw new Error('Closing WebGL scene did not become visible. ' + JSON.stringify(details), { cause: error })
+    throw new Error('Architecture model did not become visible. ' + JSON.stringify(details), { cause: error })
+  }
+}
+async function verifyArchitectureLayout(visitor) {
+  assert.ok(
+    await visitor.locator('#flight').evaluate((section) => {
+      const width = document.documentElement.clientWidth
+      const visibleChapter = section.querySelector('.architecture-chapter:not([hidden])')
+      const model = section.querySelector('.architecture-visual')
+      const navigation = section.querySelector('.architecture-navigation')
+      const heading = section.querySelector('#architecture-heading')
+      const pause = section.querySelector('.architecture-pause')
+      const footnote = section.querySelector('.architecture-footnote')
+      const bounds = (node) => node?.getBoundingClientRect()
+      const [copy, visual, chapters, title, control, footer] = [visibleChapter, model, navigation, heading, pause, footnote].map(bounds)
+      const regions = [copy, visual, chapters, title, control, footer].filter(Boolean)
+      const separate = (a, b) => !a || !b || a.right <= b.left + 1 || b.right <= a.left + 1 || a.bottom <= b.top + 1 || b.bottom <= a.top + 1
+      return (
+        document.documentElement.scrollWidth <= width + 1 &&
+        regions.every((rect) => rect.left >= -1 && rect.right <= width + 1 && rect.top >= -1 && rect.bottom <= innerHeight + 1 && rect.height > 0) &&
+        // Desktop captions intentionally overlay the left of the cinematic scene.
+        (innerWidth > 700 || separate(copy, visual)) &&
+        separate(copy, title) &&
+        separate(copy, chapters) &&
+        separate(copy, control) &&
+        separate(visual, title) &&
+        separate(visual, chapters) &&
+        separate(footer, copy) &&
+        separate(footer, chapters)
+      )
+    }),
+    'Architecture copy and controls remain clear, with a separate mobile model, at ' + visitor.viewportSize().width + 'px'
+  )
+}
+async function verifyArchitectureReading(visitor, { fallback = false } = {}) {
+  const section = visitor.locator('#flight')
+  await visitor.locator('#flight[data-enhanced="false"]').waitFor()
+  assert.equal(await section.locator('.architecture-chapter:visible').count(), 5, 'The reading layout exposes all five chapters')
+  assert.equal(await section.getByRole('navigation', { name: 'Architecture chapters' }).count(), 0, 'Reading mode does not hide the story behind chapter controls')
+  for (const { id } of architectureStops) {
+    const chapter = section.locator('[data-architecture-step="' + id + '"]')
+    assert.ok(await chapter.getByRole('heading').isVisible(), id + ' keeps its readable heading')
+    assert.ok((await chapter.locator('.architecture-detail').innerText()).length > 30, id + ' explains its role without requiring animation')
+  }
+  assert.equal(await section.getByRole('link', { name: 'Inside TrackHRS' }).getAttribute('href'), '/work/trackhrs')
+  assert.equal(await section.getByRole('link', { name: 'Let’s build yours' }).getAttribute('href'), '#contact')
+  assert.ok(await section.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1), 'The static architecture story has no horizontal overflow')
+  if (fallback) {
+    assert.ok(await section.locator('.architecture-sculpture[data-renderer="fallback"] svg').isVisible(), 'A visible architecture illustration survives without WebGL or JavaScript')
+    assert.equal(await section.locator('.architecture-sculpture canvas').count(), 0, 'The fallback does not leave a failed canvas over the illustration')
   }
 }
 async function verifyArchitecture(visitor) {
-  const overlay = visitor.locator('#flight .film-screen #architecture')
-  assert.equal(await overlay.count(), 1, 'Architecture continues inside the existing closing scene')
-  assert.equal(await overlay.locator('a,button,dialog').count(), 0, 'Architecture takes only scroll input')
-  const canvas = await visitor.locator('#flight canvas').elementHandle()
-  const screen = visitor.viewportSize()
-  // The upper center stays clear of the lower captions, the fixed nav and the pause control.
-  const frame = () => visitor.screenshot({ clip: { x: Math.round(screen.width * 0.2), y: Math.round(screen.height * 0.24), width: Math.round(screen.width * 0.6), height: Math.round(screen.height * 0.32) } })
-  const screens = []
-  const cameraDepths = []
-  const stops = [
-    ['journal', 0.08],
-    ['partitions', 0.27],
-    ['ingestion', 0.47],
-    ['workers', 0.69],
-    ['reporting', 0.91],
-  ]
-  for (const [index, [name, fraction]] of stops.entries()) {
-    await flyTo(visitor, 'interior', fraction)
-    await visitor.locator('#architecture[data-active="' + index + '"] [data-architecture-step="' + name + '"]').waitFor({ state: 'attached' })
-    await visitor.locator('#flight [data-interior-scene="' + name + '"]').waitFor()
-    assert.ok(await canvas.evaluate((el) => el.isConnected && document.querySelector('#flight canvas') === el), 'The same mounted Three.js canvas carries the visitor into each interior')
-    screens.push(await frame())
-    cameraDepths.push(await canvas.evaluate((el) => el.__testCameraZ ?? null))
+  await architectureTo(visitor, architectureStops[0].fraction)
+  await waitForArchitectureRenderer(visitor)
+  await visitor.mouse.move(8, 8)
+  const pause = visitor.getByRole('button', { name: 'Pause architecture animation', exact: true })
+  if (await pause.count()) await pause.click()
+  await visitor.waitForTimeout(250)
+  const model = visitor.locator('#flight .architecture-sculpture')
+  const canvas = await model.locator('canvas').elementHandle()
+  assert.ok(canvas, 'The connected architecture model has a rendered canvas')
+  // The desktop caption overlays the left of the canvas. Sample the right-hand
+  // model area, below the object label and above pause, so DOM text cannot pass.
+  const frame = async () => {
+    const bounds = await model.boundingBox()
+    assert.ok(bounds && bounds.height > 160, 'The architecture sculpture has room for a visible model')
+    const left = Math.ceil(bounds.x + bounds.width * 0.4)
+    const top = Math.ceil(bounds.y + Math.max(48, bounds.height * 0.12))
+    const right = Math.floor(bounds.x + bounds.width - 12)
+    const bottom = Math.floor(bounds.y + bounds.height - 80)
+    return visitor.screenshot({ clip: { x: left, y: top, width: right - left, height: bottom - top } })
   }
-  if (await visitor.locator('#flight [data-renderer="webgl"]').count()) {
-    assert.ok(
-      cameraDepths.every((z, i) => Number.isFinite(z) && (!i || z < cameraDepths[i - 1] - 2)),
-      'Actual WebGL camera travels through the five service rooms in depth: ' + cameraDepths
-    )
+  const screens = []
+  for (const [index, { id, label, fraction }] of architectureStops.entries()) {
+    await architectureTo(visitor, fraction)
+    await visitor.locator('#architecture[data-active="' + index + '"] [data-architecture-step="' + id + '"]').waitFor()
+    const selected = visitor.locator('.architecture-navigation [aria-current="step"]')
+    assert.equal(await selected.count(), 1, 'One architecture chapter is current')
+    assert.match(await selected.innerText(), new RegExp(label))
+    assert.equal(await visitor.locator('#architecture .architecture-chapter:visible').count(), 1, 'The active chapter has one clear explanation')
+    assert.ok(await canvas.evaluate((el) => el.isConnected && document.querySelector('#flight canvas') === el), 'Chapter changes preserve the mounted 3D canvas')
+    await verifyArchitectureLayout(visitor)
+    await visitor.waitForTimeout(100)
+    screens.push(await frame())
   }
   const distances = await Promise.all(screens.slice(1).map((f, i) => pixelDifference(screens[i], f)))
   assert.ok(
-    distances.every((distance) => distance > 5),
-    'Five interior legs produce distinct rendered views away from the caption overlay: ' + distances
+    distances.every((distance) => distance > 1.25),
+    'Each chapter visibly focuses a different part of the system: ' + distances
   )
-  await flyTo(visitor, 'interior', 0.47)
-  assert.ok((await pixelDifference(screens[2], await frame())) < Math.max(0.9, Math.min(...distances) * 0.32), 'Returning to the middle interior retraces the same 3D camera view')
+  await architectureTo(visitor, architectureStops[2].fraction)
+  await visitor.waitForTimeout(100)
+  assert.ok((await pixelDifference(screens[2], await frame())) < Math.max(0.7, Math.min(...distances) * 0.25), 'Reverse scrolling returns to the same architecture pose')
+  const still = await frame()
+  await visitor.waitForTimeout(400)
+  assert.ok((await pixelDifference(still, await frame())) < 0.6, 'Pausing holds the sculpture still while chapter navigation remains available')
+
+  const processButton = visitor.locator('.architecture-navigation button[aria-controls="architecture-process"]')
+  await processButton.focus()
+  await visitor.keyboard.press('Enter')
+  await visitor.locator('#architecture[data-active="3"] [data-architecture-step="process"]').waitFor()
+  assert.equal(await processButton.getAttribute('aria-current'), 'step', 'Keyboard activation selects the requested chapter')
+  assert.ok(await processButton.evaluate((el) => document.activeElement === el), 'Chapter navigation preserves keyboard focus')
+  await visitor.keyboard.press('Tab')
+  const deliverButton = visitor.locator('.architecture-navigation button[aria-controls="architecture-deliver"]')
+  assert.ok(await deliverButton.evaluate((el) => document.activeElement === el), 'Tab reaches the next chapter in order')
+  await visitor.keyboard.press('Space')
+  await visitor.locator('#architecture[data-active="4"] [data-architecture-step="deliver"]').waitFor()
+  assert.equal(await visitor.locator('#flight').getByRole('link', { name: 'Inside TrackHRS' }).getAttribute('href'), '/work/trackhrs')
   await canvas.dispose()
 }
 const scrub = async (selector, p) => {
@@ -276,20 +332,19 @@ async function pixelDifference(a, b) {
   for (let i = 0; i < first.length; i++) if (i % 4 !== 3) total += Math.abs(first[i] - second[i])
   return total / (64 * 48 * 3)
 }
-async function meanObjectColor(screenshot) {
+async function materialTones(screenshot) {
   const pixels = await framePixels(screenshot)
-  const rgb = [0, 0, 0]
-  let count = 0
+  const luminance = []
   for (let i = 0; i < pixels.length; i += 4) {
-    const color = pixels.slice(i, i + 3)
-    if (Math.max(...color) < 70 || Math.max(...color) - Math.min(...color) < 22) continue
-    color.forEach((value, channel) => {
-      rgb[channel] += value
-    })
-    count++
+    luminance.push(pixels[i] * 0.2126 + pixels[i + 1] * 0.7152 + pixels[i + 2] * 0.0722)
   }
-  assert.ok(count > 15, 'Rendered object contains visible colored pixels')
-  return rgb.map((sum) => Math.round(sum / count))
+  luminance.sort((a, b) => a - b)
+  return {
+    dark: luminance.filter((value) => value < 48).length,
+    midtone: luminance.filter((value) => value >= 48 && value < 160).length,
+    highlight: luminance.filter((value) => value >= 160).length,
+    contrast: luminance[Math.floor(luminance.length * 0.95)] - luminance[Math.floor(luminance.length * 0.1)],
+  }
 }
 async function verifyScrollAutoplay() {
   const fresh = await browser.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: 'no-preference' })
@@ -352,11 +407,13 @@ try {
   assert.ok((await pixelDifference(early, unfolded)) > 7, 'The object visibly unfolds across the first third of the journey')
   await wheelAndSettle(page, Math.round(openingTravel * 0.52))
   const late = await frame()
-  const colors = await Promise.all([meanObjectColor(opening), meanObjectColor(late)])
-  const redBlueBalance = ([red, , blue]) => red - blue
-  assert.ok(redBlueBalance(colors[0]) - redBlueBalance(colors[1]) > 40, 'The late scene shifts from warmer material colors toward cooler ones')
+  const tones = await Promise.all([materialTones(opening), materialTones(late)])
+  assert.ok(
+    tones.every((tone) => tone.dark > 200 && tone.midtone > 40 && tone.highlight > 20 && tone.contrast > 90),
+    'Graphite and silver retain visible shadows, midtones and polished highlights throughout the opening'
+  )
   assert.ok((await pixelDifference(unfolded, late)) > 11, 'Late camera passage has a clearly different composition')
-  console.log('Sampled hero object color (opening, late scroll)', colors)
+  console.log('Sampled hero material tones (opening, late scroll)', tones)
   const reel = page.locator('#studio-reel')
   const distanceToReel = await reel.evaluate((el) => el.getBoundingClientRect().top - innerHeight * 0.4)
   await wheelAndSettle(page, Math.round(distanceToReel))
@@ -421,26 +478,8 @@ try {
   }
   await page.keyboard.press('Escape')
   await verifyWorkGallery(page, { screenshots: true })
-  await flyTo(page, 'approach', 0.4)
-  await waitForFlightRenderer(page)
-  await page.locator('#flight button[aria-label="Pause animation"]').click()
-  await wait(350)
-  const before = await frame()
-  await shot('flight-tunnel')
-  await flyTo(page, 'approach', 0.74)
-  await wait(350)
-  const after = await frame()
-  const movement = await pixelDifference(before, after)
-  assert.ok(movement > 5, 'Scrubbing the camera moves the rendered scene, measured ' + movement)
-  await flyTo(page, 'approach', 0.4)
-  await wait(500)
-  const reversed = await pixelDifference(before, await frame())
-  assert.ok(reversed < movement * 0.65, 'Scrolling back retraces the camera path, measured ' + reversed)
-  await flyTo(page, 'approach', 0.99)
-  assert.ok(await page.locator('.film-arrival[aria-hidden="false"] h3').isVisible())
-  assert.equal(await page.locator('.film-arrival a, .film-arrival button, .film-arrival dialog').count(), 0)
-  await shot('flight-exit')
   await verifyArchitecture(page)
+  await shot('architecture-deliver')
 
   for (const size of [
     { width: 1920, height: 720 },
@@ -468,6 +507,13 @@ try {
     await wheelAndSettle(page, Math.round(size.height * 0.62))
     assert.ok(await page.locator('#opening').evaluate((el) => parseFloat(el.style.getPropertyValue('--meter')) > 0.2), 'Scroll works at ' + size.width + '×' + size.height)
     await verifyWorkGallery(page)
+    if ((await page.locator('#flight').getAttribute('data-enhanced')) === 'true') {
+      await architectureTo(page, architectureStops[1].fraction)
+      if ((await page.locator('#flight').getAttribute('data-enhanced')) === 'true') await verifyArchitectureLayout(page)
+      else await verifyArchitectureReading(page)
+    } else {
+      await verifyArchitectureReading(page)
+    }
   }
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.setViewportSize({ width: 390, height: 844 })
@@ -503,21 +549,22 @@ try {
     return !clip.paused && Math.abs(clip.currentTime - t) > 0.15
   }, reducedVideoTime)
   await verifyWorkGallery(page)
-  await flyTo(page, 'approach', 0.57)
-  await waitForFlightRenderer(page)
-  await wait(500)
-  const restingFlight = await reducedFrame()
-  await wait(360)
-  assert.ok((await pixelDifference(restingFlight, await reducedFrame())) < 0.8, 'Reduced-motion closing scene stays still when scrolling stops')
-  await flyTo(page, 'approach', 0.78)
-  assert.ok((await pixelDifference(restingFlight, await reducedFrame())) > 8, 'A deliberate scroll changes the closing camera pose under reduced motion')
-  await verifyArchitecture(page)
+  await verifyArchitectureReading(page)
+  assert.equal(await page.locator('#flight .architecture-pause').count(), 0, 'Reduced motion needs no animation control')
+  await page.locator('#flight .architecture-visual').scrollIntoViewIfNeeded()
+  await waitForArchitectureRenderer(page)
+  await wait(300)
+  const reducedArchitecture = page.locator('#flight .architecture-sculpture')
+  const restingArchitecture = await reducedArchitecture.screenshot()
+  await wait(400)
+  assert.ok((await pixelDifference(restingArchitecture, await reducedArchitecture.screenshot())) < 0.6, 'The reduced-motion architecture overview remains still')
   const staticContext = await browser.newContext({ javaScriptEnabled: false })
   const staticPage = await staticContext.newPage()
   await staticPage.goto(url)
   assert.ok(await staticPage.locator('#opening [data-renderer="fallback"]').isVisible())
   assert.ok(await staticPage.locator('#opening').evaluate((el) => el.offsetHeight <= innerHeight + 2))
   await verifyWorkGallery(staticPage)
+  await verifyArchitectureReading(staticPage, { fallback: true })
   await staticContext.close()
   const fallbackContext = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: 'no-preference' })
   await fallbackContext.addInitScript(() => {
@@ -541,7 +588,7 @@ try {
   await fallbackArt.waitFor()
   assert.equal(await fallbackPage.locator('#opening .film-viewport').evaluate((el) => getComputedStyle(el).position), 'sticky')
   assert.ok(await fallbackPage.locator('#opening').evaluate((el) => el.offsetHeight > innerHeight + 200))
-  assert.ok(await fallbackPage.locator('#flight').isVisible(), 'The closing journey keeps its projected fallback when WebGL is unavailable')
+  assert.ok(await fallbackPage.locator('#flight').isVisible(), 'The architecture story remains available without WebGL')
   assert.equal(await fallbackPage.locator('h1').evaluate((el) => getComputedStyle(el).opacity), '1')
   const fallbackFrame = () => fallbackPage.screenshot({ clip: { x: 25, y: 335, width: 340, height: 340 } })
   const fallbackIdle = await fallbackFrame()
@@ -554,15 +601,17 @@ try {
   await fallbackPage.locator('#opening .film-rail a').click()
   await fallbackPage.waitForFunction(() => document.querySelector('#studio-reel').getBoundingClientRect().top < innerHeight)
   await fallbackPage.screenshot({ path: output + '/no-webgl-fallback.png' })
-  await flyTo(fallbackPage, 'approach', 0.88)
-  await fallbackPage.locator('#flight canvas[data-renderer="canvas2d"], #flight [data-renderer="canvas2d"] canvas').waitFor({ timeout: 15000 })
+  await fallbackPage.locator('#flight .architecture-visual').scrollIntoViewIfNeeded()
+  await fallbackPage.locator('#flight[data-webgl="unavailable"]').waitFor({ timeout: 15000 })
+  await verifyArchitectureReading(fallbackPage, { fallback: true })
+  assert.equal(await fallbackPage.locator('#flight .architecture-pause').count(), 0, 'The static architecture fallback does not offer an ineffective pause control')
   await fallbackPage.emulateMedia({ reducedMotion: 'reduce' })
-  await verifyArchitecture(fallbackPage)
+  await verifyArchitectureReading(fallbackPage, { fallback: true })
   assert.deepEqual(fallbackErrors, [])
   assert.deepEqual(rendererErrors, [])
   await fallbackContext.close()
   assert.deepEqual(errors, [])
-  console.log('Verified eased wheel input and reversal, autoplay on visibility, project gallery links, artwork, deep links, keyboard access and responsive layout, five scroll-driven interiors on one canvas, reduced motion and the projected 2D fallback.')
+  console.log('Verified eased wheel input and reversal, visible autoplay, project gallery navigation, responsive architecture chapters, keyboard controls, deterministic 3D poses, reduced-motion reading, no-JavaScript content and renderer fallbacks.')
 } finally {
   await browser.close()
 }

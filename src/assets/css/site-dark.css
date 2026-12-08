@@ -1,0 +1,406 @@
+/* Every inner route uses the same charcoal, silver and blue material palette. */
+.inner-page-motion {
+  --portfolio-ink: #f1f3f9;
+  --portfolio-muted: #a9b2c5;
+  --portfolio-line: #333744;
+  --portfolio-surface: #191c24;
+  --portfolio-blue: #a6b5ff;
+  --studio-paper: #101116;
+  --studio-soft: #191c24;
+  --studio-lime: #bdc8ff;
+  --color-primary: #a6b5ff;
+  --color-primary-1: #ffb18b;
+  --color-primary-2: #89d6ac;
+  --color-primary-4: #f3a3d8;
+  --color-primary-6: #c5a5ff;
+  --color-primary-8: #8ccbd9;
+  --color-body-bg: #101116;
+  --color-body-color: #bdc5d5;
+  --color-default-50: #191c24;
+  --color-default-100: #232733;
+  --color-default-200: #333744;
+  --color-default-300: #525a6e;
+  --color-default-400: #949eb3;
+  --color-default-500: #a9b2c5;
+  --color-default-600: #bdc5d5;
+  --color-default-700: #d5dcea;
+  --color-default-800: #e5eaf4;
+  --color-default-900: #f1f3f9;
+  --color-default-950: #ffffff;
+  min-height: 100svh;
+  background: #101116;
+  color: #bdc5d5;
+  color-scheme: dark;
+}
+.inner-page-motion main {
+  background: #101116;
+}
+.inner-page-motion main :is(h1, h2, h3, h4, h5, h6) {
+  color: #f1f3f9;
+}
+.inner-page-motion main :is(a, button, input, select, textarea, summary):focus-visible {
+  outline-color: #a6b5ff;
+}
+.inner-page-motion main ::selection {
+  color: #ffffff;
+  background: #4254ad;
+}
+.inner-page-motion .skip-link {
+  color: #171a25;
+  background: #e5e9fa;
+}
+
+/* Semantic utility surfaces also cover MDX, expertise details and legal pages. */
+.inner-page-motion main .bg-white {
+  background-color: #1a1d26;
+}
+.inner-page-motion main .bg-default-900 {
+  background-color: #202635;
+}
+.inner-page-motion main :is(a, button).bg-default-900,
+.inner-page-motion main :is(a, button).hover\:bg-default-900:hover {
+  color: #ffffff;
+  background-color: #4254e8;
+  border-color: #6273fa;
+}
+.inner-page-motion main :is(.button-primary, .studio-button, .about-next-primary) {
+  color: #ffffff;
+  background: #4254e8;
+  border-color: #4254e8;
+}
+.inner-page-motion main :is(.button-primary, .studio-button, .about-next-primary):hover {
+  color: #ffffff;
+  background: #5366f3;
+  border-color: #7180fc;
+}
+.inner-page-motion main :is(.button-white, .studio-button-lime) {
+  color: #171a25;
+  background: #e5e9fa;
+  border-color: #e5e9fa;
+}
+.inner-page-motion main :is(.button-white, .studio-button-lime):hover {
+  color: #171a25;
+  background: #cbd5ff;
+  border-color: #cbd5ff;
+}
+.inner-page-motion main pre {
+  color: #e4e9f6;
+  background: #090d16;
+  border-color: #343c50;
+}
+.inner-page-motion main pre code {
+  color: inherit;
+  background: transparent;
+}
+.inner-page-motion main :not(pre) > code {
+  color: #d2dcff;
+  background: #252c3e;
+}
+.inner-page-motion main blockquote {
+  color: #b9c3d8;
+  border-color: #a6b5ff;
+}
+.inner-page-motion main thead {
+  background: #202531;
+}
+
+/* Navigation stays readable on detail routes as well as the particle openings. */
+.inner-page-motion .exp-nav {
+  background: rgb(16 17 22 / 88%);
+  border-color: #ffffff13;
+  color: #f1f3f9;
+}
+.inner-page-motion .exp-nav-note > span {
+  color: #a5adc0;
+}
+.inner-page-motion .exp-nav-contact {
+  color: #ffffff;
+  background: #4254e8;
+}
+.inner-page-motion .exp-nav-contact:hover {
+  background: #5366f3;
+}
+.inner-page-motion .exp-menu-trigger {
+  color: #171a25;
+  background: #e5e9f6;
+  border-color: #e5e9f6;
+}
+.inner-page-motion .exp-menu-trigger:hover {
+  background: #ccd5f4;
+}
+.inner-page-motion .exp-menu-dialog {
+  color: #f1f3f9;
+  background: #101116;
+}
+.inner-page-motion :is(.exp-menu-top, .exp-menu-link, .exp-menu-bottom) {
+  border-color: #333744;
+}
+.inner-page-motion .exp-menu-close {
+  color: #f1f3f9;
+  background: #252b3a;
+}
+.inner-page-motion .exp-menu-close:hover {
+  background: #4254e8;
+}
+.inner-page-motion .exp-menu-eyebrow {
+  color: #a9b2c5;
+}
+.inner-page-motion :is(.exp-menu-link > svg, .exp-menu-link:hover, .exp-menu-link[aria-current='page']) {
+  color: #b4c0ff;
+}
+.inner-page-motion .exp-menu-bottom a:hover {
+  color: #b4c0ff;
+}
+.inner-page-motion :is(.exp-nav, .exp-menu-dialog) :is(a, button):focus-visible {
+  outline-color: #b4c0ff;
+}
+
+/* Page bodies keep their spacing and motion; only their materials change. */
+.inner-page-motion :is(.about-experience, .studio-work-page, .studio-services-page, .studio-expertise-page, .studio-editorial-writing, .studio-contact-page) {
+  color: #bdc5d5;
+  background: #101116;
+}
+.inner-page-motion :is(.about-practice, .expertise-technology-section),
+.inner-page-motion .studio-contact-page .studio-contact-faq,
+.inner-page-motion .studio-services-page .service-engagements {
+  background: #171a22;
+}
+.inner-page-motion :is(.about-story, .about-next) {
+  background: #101116;
+}
+.inner-page-motion :is(.about-statement, .about-fact > strong, .about-text-link) {
+  color: #f1f3f9;
+}
+.inner-page-motion :is(.about-kicker, .about-story-note, .about-fact > span, .about-section-heading > p, .about-discipline > span, .about-discipline p, .about-next-bottom p) {
+  color: #a9b2c5;
+}
+.inner-page-motion .about-story-copy {
+  color: #c6cddd;
+}
+.inner-page-motion .about-discipline small {
+  color: #a6b5ff;
+}
+.inner-page-motion :is(.about-story-note, .about-fact, .about-disciplines, .about-discipline, .about-text-link) {
+  border-color: #343946;
+}
+.inner-page-motion .about-proof {
+  background: #13151c;
+}
+
+/* Work collection and the editorial text around untouched product artwork. */
+.inner-page-motion :is(.work-collection-kicker, .work-collection-index) {
+  color: #d9dfec;
+  border-color: #343946;
+}
+.inner-page-motion :is(.work-collection-kicker > span, .work-collection-index > span:first-child, .work-collection-intro > div > p, .work-collection-footnote) {
+  color: #a9b2c5;
+  border-color: #343946;
+}
+.inner-page-motion :is(.work-collection-intro h2 em, .service-catalogue-intro h2 em),
+.inner-page-motion .studio-work-page .project-info .project-contribution {
+  color: #a6b5ff;
+}
+.inner-page-motion .project-open {
+  color: #171a25;
+  background: #eef1fb;
+}
+.inner-page-motion .project-info h3 svg {
+  color: #b5c1ff;
+}
+.inner-page-motion .vision-visual {
+  --portfolio-muted: #606c7e;
+}
+.inner-page-motion :is(.image-note, .case-caption, .case-meta > div > p, .product-story-copy li, .technical-details > summary span) {
+  color: #a9b2c5;
+}
+.inner-page-motion :is(.case-meta, .technical-details, .case-outcomes) {
+  border-color: #343946;
+}
+.inner-page-motion :is(.case-outcomes, .official-feature) {
+  background: #1a1d26;
+}
+.inner-page-motion .official-feature p {
+  color: #a9b2c5;
+}
+.inner-page-motion .browser-chrome {
+  color: #a9b2c5;
+  background: #20242f;
+  border-color: #343946;
+}
+.inner-page-motion .browser-chrome > div {
+  color: #a9b2c5;
+}
+.inner-page-motion .gallery-tabs button {
+  color: #c6cede;
+  background: #1b1f29;
+  border-color: #343d50;
+}
+.inner-page-motion .gallery-tabs button[aria-pressed='true'] {
+  color: #ffffff;
+  background: #4254e8;
+  border-color: #6d7efa;
+}
+
+/* Services retain their selected state and the existing scope controls. */
+.inner-page-motion .studio-services-page .service-explorer {
+  background: #1b1e27;
+  box-shadow: inset 0 0 0 1px #343946;
+}
+.inner-page-motion .studio-services-page .service-picker {
+  background: #13161e;
+}
+.inner-page-motion .studio-services-page .service-choice {
+  color: #dce1ee;
+  border-color: #333948;
+}
+.inner-page-motion .studio-services-page .service-choice[aria-pressed='true'] {
+  color: #ffffff;
+  background: #4254e8;
+  border-color: #4254e8;
+}
+.inner-page-motion .studio-services-page .service-choice:hover:not([aria-pressed='true']) {
+  background: #262d3e;
+}
+.inner-page-motion .studio-services-page :is(.service-choice-number, .service-kicker, .service-detail-number, .service-detail-summary, .service-for, .service-project-note, .service-catalogue-topline p) {
+  color: #acb5c9;
+}
+.inner-page-motion .studio-services-page .service-choice[aria-pressed='true'] .service-choice-number {
+  color: #e1e6ff;
+}
+.inner-page-motion :is(.service-catalogue-intro > p, .service-faq-note) {
+  color: #a9b2c5;
+}
+.inner-page-motion .studio-services-page :is(.service-catalogue-topline, .service-for, .service-engagement, .service-faq details, .service-faq summary span) {
+  border-color: #343946;
+}
+.inner-page-motion .studio-services-page :is(.service-deliverables li, .service-for span) {
+  color: #d5dcea;
+}
+
+/* Expertise and writing cards use silver text with a quiet blue featured panel. */
+.inner-page-motion :is(.editorial-section-heading h2, .writing-index-intro h2, .expertise-index-card h3, .expertise-remote-note h3, .expertise-card-read) {
+  color: #f1f3f9;
+}
+.inner-page-motion :is(.editorial-section-heading h2 em, .writing-index-intro h2 em, .expertise-card-topline > svg, .expertise-remote-note > svg) {
+  color: #b0beff;
+}
+.inner-page-motion :is(.editorial-section-kicker, .editorial-section-heading > p, .writing-index-intro > p, .expertise-card-topline, .expertise-index-card > p, .expertise-card-read small, .expertise-remote-note p, .expertise-engagement-note) {
+  color: #a9b2c5;
+}
+.inner-page-motion .expertise-index-card,
+.inner-page-motion .studio-post-card,
+.inner-page-motion .studio-editorial-writing .studio-post-card-index {
+  color: #d5dcea;
+  background: #1a1d26;
+  border-color: #343946;
+}
+.inner-page-motion .expertise-role-grid > .expertise-index-card:first-child,
+.inner-page-motion .studio-editorial-writing .writing-featured-grid > .studio-post-card:first-child {
+  background: #222941;
+  border-color: #3e4968;
+}
+.inner-page-motion .expertise-index-card:hover,
+.inner-page-motion .studio-post-card:hover,
+.inner-page-motion .studio-editorial-writing .studio-post-card:hover {
+  background: #252d40;
+  border-color: #6374a2;
+}
+.inner-page-motion :is(.expertise-card-read > svg, .expertise-remote-note),
+.inner-page-motion .studio-editorial-writing :is(.studio-writing-edition, .studio-writing-topics, .studio-post-tags > span, .studio-post-read svg) {
+  border-color: #3b4357;
+}
+.inner-page-motion .studio-editorial-writing :is(.studio-writing-edition, .studio-post-tags) {
+  color: #a9b8dc;
+}
+.inner-page-motion .studio-writing-topic-links a,
+.inner-page-motion .studio-writing nav[aria-label='Pagination'] > :is(a, span) {
+  color: #bdc6da;
+  background: #1b1f2a;
+  border-color: #3c4457;
+}
+.inner-page-motion .studio-writing-topic-links a[aria-current='page'],
+.inner-page-motion .studio-writing nav[aria-label='Pagination'] > [aria-current='page'] {
+  color: #ffffff;
+  background: #4254e8;
+  border-color: #6d7efa;
+}
+.inner-page-motion .studio-writing-topic-links a:not([aria-current='page']):hover,
+.inner-page-motion .studio-writing nav[aria-label='Pagination'] > a:hover {
+  color: #ffffff;
+  background: #29344d;
+  border-color: #7484b4;
+}
+.inner-page-motion .studio-writing nav[aria-label='Pagination'] > [aria-hidden='true'] {
+  color: #8b94a8;
+}
+
+/* Form controls and feedback retain a clear hierarchy in the dark theme. */
+.inner-page-motion .studio-contact-page :is(.contact-conversation-strip, .studio-contact-direct, .studio-contact-faq details) {
+  border-color: #343946;
+}
+.inner-page-motion :is(.contact-conversation-strip p, .contact-brief-note),
+.inner-page-motion .studio-contact-page .studio-enquiry-top {
+  color: #a9b2c5;
+}
+.inner-page-motion .contact-conversation-strip p > span,
+.inner-page-motion .studio-contact-page :is(.studio-page-section-heading h2 em, .studio-contact-faq h2 em) {
+  color: #b0beff;
+}
+.inner-page-motion .studio-contact-page .studio-enquiry-panel {
+  background: #1a1d26;
+  border-color: #343946;
+}
+.inner-page-motion .studio-contact-page .studio-enquiry-panel :is(input:not([name='company']), select, textarea) {
+  color: #eef1fa;
+  background-color: #11151e;
+  border-color: #5c6b85;
+  caret-color: #c6d0ff;
+}
+.inner-page-motion .studio-enquiry-panel :is(input, textarea)::placeholder {
+  color: #959fb4;
+  opacity: 1;
+}
+.inner-page-motion .studio-enquiry-panel select {
+  color-scheme: dark;
+}
+.inner-page-motion .studio-enquiry-panel :is(input, select, textarea):focus-visible {
+  border-color: #acbaff;
+  outline-color: #acbaff;
+}
+.inner-page-motion .studio-enquiry-panel .service-contact-selected {
+  color: #c6d2ff;
+  background: #252f4a;
+  border-color: #8fa4ff;
+}
+.inner-page-motion .studio-enquiry-panel [role='alert'] {
+  background: #332a1e;
+  border-color: #95764b;
+}
+.inner-page-motion .studio-enquiry-panel div[role='status'] {
+  color: #d9eee4;
+  background: #19352d;
+}
+
+@media print {
+  .inner-page-motion {
+    --portfolio-ink: #17181c;
+    --portfolio-muted: #515766;
+    --portfolio-line: #c5c9d1;
+    --color-default-500: #515766;
+    --color-default-600: #454b59;
+    --color-default-700: #333844;
+    --color-default-800: #252a34;
+    --color-default-900: #17181c;
+    color-scheme: light;
+    color: #17181c;
+    background: white;
+  }
+  .inner-page-motion main,
+  .inner-page-motion main :is(section, article, .about-experience, .studio-work-page, .studio-services-page, .studio-expertise-page, .studio-editorial-writing, .studio-contact-page, .expertise-index-card, .studio-post-card, .studio-enquiry-panel) {
+    color: #17181c;
+    background: white;
+  }
+  .inner-page-motion main :is(h1, h2, h3, h4, h5, h6, p, li, a, strong, span) {
+    color: #17181c;
+  }
+}

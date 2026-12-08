@@ -1,0 +1,199 @@
+/* Home uses the same quiet charcoal surfaces as its two 3D experiences. */
+.experience-page {
+  --exp-paper: #101116;
+  --home-ink: #f4f5f9;
+  --home-copy: #bdc3d0;
+  --home-meta: #a5aebe;
+  --home-accent: #a8b6ff;
+  --home-rule: #343946;
+  background: var(--exp-paper, #101116);
+  color: var(--home-ink);
+}
+
+.exp-nav-home {
+  --exp-paper: #101116;
+}
+
+.experience-page .film-manifesto {
+  background: linear-gradient(180deg, #101116, var(--exp-paper, #141720));
+  color: var(--home-ink);
+}
+
+.experience-page .film-manifesto h2,
+.experience-page .pj-heading-row h2,
+.experience-page .pj-project-info h3,
+.experience-page .film-practice h2 {
+  color: var(--home-ink);
+}
+
+.experience-page .film-reel-copy p {
+  color: var(--home-copy);
+}
+
+.experience-page .film-reel-copy a {
+  color: #fff;
+  background: #4254ed;
+  box-shadow: inset 0 0 0 1px rgb(175 189 255 / 20%);
+}
+
+.experience-page .film-reel-copy a:is(:hover, :focus-visible) {
+  background: #5364f4;
+}
+
+.experience-page .film-ink path {
+  opacity: 0.25;
+}
+
+.experience-page .film-reel-frame {
+  background: #141923;
+  box-shadow: 0 0 0 1px rgb(205 215 245 / 13%);
+}
+
+/* The portfolio footage keeps its original colors as the frame expands. */
+.experience-page .film-reel-frame::after {
+  opacity: 0;
+}
+
+.experience-page .pj-section {
+  color: var(--home-ink);
+  background: #0f1117;
+}
+
+.experience-page .pj-heading-meta,
+.experience-page .pj-endnote {
+  border-color: var(--home-rule);
+}
+
+.experience-page .pj-heading-meta p {
+  color: #e3e7f0;
+}
+
+.experience-page .pj-heading-meta p > span {
+  background: #93a4ff;
+}
+
+.experience-page .pj-heading-meta > span,
+.experience-page .pj-contribution,
+.experience-page .pj-figure figcaption,
+.experience-page .pj-endnote p {
+  color: var(--home-meta);
+}
+
+.experience-page .pj-heading-row h2 em {
+  color: var(--home-accent);
+}
+
+.experience-page .pj-heading-row > div > p,
+.experience-page .pj-project-description {
+  color: var(--home-copy);
+}
+
+.experience-page .pj-visual {
+  color: #e6ebf6;
+  background: #1b2230;
+  box-shadow: inset 0 0 0 1px rgb(195 207 239 / 14%);
+}
+
+.experience-page .pj-project-agentx .pj-visual {
+  background: #202130;
+}
+
+.experience-page .pj-project-hysab-kytab .pj-visual {
+  background: #192624;
+}
+
+.experience-page .pj-visual-backdrop {
+  background: radial-gradient(ellipse at 50% 26%, rgb(132 151 205 / 12%), transparent 70%);
+}
+
+/* Preserve product artwork; the old light-surface blend would darken TrackHRS. */
+.experience-page .pj-project-trackhrs .pj-image-wrap img {
+  mix-blend-mode: normal;
+}
+
+.experience-page .pj-visual-index,
+.experience-page .pj-visual-caption {
+  padding: 5px 9px;
+  border: 1px solid rgb(200 212 244 / 14%);
+  border-radius: 99px;
+  color: #e6ebf6;
+  background: rgb(15 19 28 / 92%);
+}
+
+.experience-page .pj-open {
+  color: #f1f4fc;
+  background: rgb(17 22 33 / 94%);
+  border-color: #657084;
+}
+
+.experience-page .pj-visual:is(:hover, :focus-visible) .pj-open {
+  color: #fff;
+  background: #4254ed;
+  border-color: #8898ff;
+}
+
+.experience-page .pj-project-info h3 a,
+.experience-page .pj-endnote a,
+.experience-page .pj-heading-row .exp-text-link {
+  color: var(--home-ink);
+}
+
+.experience-page .pj-project-info h3 a:is(:hover, :focus-visible),
+.experience-page .pj-endnote a:is(:hover, :focus-visible),
+.experience-page .pj-heading-row .exp-text-link:is(:hover, :focus-visible) {
+  color: var(--home-accent);
+}
+
+.experience-page .film-practice {
+  color: var(--home-ink);
+  background: linear-gradient(180deg, #11141c, #0d0f14);
+}
+
+.experience-page .film-practice p {
+  color: var(--home-copy);
+}
+
+.experience-page .film-practice li,
+.experience-page .film-practice li:last-child {
+  border-color: var(--home-rule);
+}
+
+.experience-page .film-practice li a,
+.experience-page .film-practice .exp-text-link {
+  color: var(--home-ink);
+}
+
+.experience-page .film-practice li a:is(:hover, :focus-visible),
+.experience-page .film-practice .exp-text-link:is(:hover, :focus-visible) {
+  color: var(--home-accent);
+}
+
+.experience-page .practice-trace path {
+  opacity: 0.22;
+}
+
+.experience-page :is(.film-manifesto, .pj-section, .film-practice) :is(a, button):focus-visible {
+  outline-color: #b4bfff;
+}
+
+@media print {
+  .experience-page,
+  .experience-page :is(.film-manifesto, .pj-section, .film-practice) {
+    --home-ink: #161922;
+    --home-copy: #414856;
+    --home-meta: #535b6a;
+    --home-accent: #3344a6;
+    --home-rule: #b6bdc8;
+    color: var(--home-ink);
+    background: white;
+  }
+
+  .experience-page .pj-heading-meta p {
+    color: var(--home-ink);
+  }
+
+  .experience-page .film-ink,
+  .experience-page .practice-trace {
+    display: none;
+  }
+}

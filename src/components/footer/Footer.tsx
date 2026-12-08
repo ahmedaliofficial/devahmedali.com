@@ -9,8 +9,8 @@ export default function Footer() {
     <footer className="studio-footer">
       <div className="container">
         <div className="studio-footer-main">
-          <div>
-            <Logo showMark={false} className="studio-footer-wordmark" />
+          <div className="studio-footer-brand">
+            <Logo tone="dark" showMark={false} className="studio-footer-wordmark" />
             <p>Independent by choice. Collaborative by nature.</p>
           </div>
           <div className="studio-footer-links">
@@ -36,7 +36,9 @@ export default function Footer() {
           </div>
         </div>
         <div className="studio-footer-bottom">
-          <p>© {new Date().getFullYear()} Ahmed Ali</p>
+          <p>
+            © {new Date().getFullYear()} {site.name}
+          </p>
           <p className="studio-footer-worldwide">Working together, wherever you are.</p>
           <nav aria-label="Legal and privacy links">
             <Link href="/privacy-policy">Privacy</Link>
