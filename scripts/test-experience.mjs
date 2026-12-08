@@ -122,35 +122,63 @@ async function wheelStage(visitor, selector, stageSelector, fraction) {
   await wheelAndSettle(visitor, distance)
   await visitor.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))))
 }
-async function verifyWorkLine(visitor) {
-  const path = visitor.locator('#selected-work .pj-ink-track')
-  const seam = await path.evaluate((work) => {
-    const reel = document.querySelector('.film-ink path')
-    const reelEnd = reel.getPointAtLength(reel.getTotalLength()).matrixTransform(reel.getScreenCTM())
-    const workStart = work.getPointAtLength(0).matrixTransform(work.getScreenCTM())
-    return Math.hypot(reelEnd.x - workStart.x, reelEnd.y - workStart.y)
-  })
-  assert.ok(seam < 3, 'The work stroke begins at the same visible point as the reel stroke')
-  const readTip = () =>
-    path.evaluate((el) => {
-      const remaining = Number(getComputedStyle(el).strokeDashoffset.match(/[-.\d]+/)[0])
-      const point = el.getPointAtLength((1 - remaining) * el.getTotalLength()).matrixTransform(el.getScreenCTM())
-      return { remaining, screenFraction: point.y / innerHeight }
-    })
-  const offsets = []
-  const tipHeights = []
-  for (const [i, progress] of [0.08, 0.45, 0.85].entries()) {
-    await wheelStage(visitor, '[data-project-track]', '.pj-stage', progress)
-    await visitor.locator('.pj-experience[data-active="' + i + '"]').waitFor()
-    const tip = await readTip()
-    offsets.push(tip.remaining)
-    tipHeights.push(tip.screenFraction)
+async function verifyWorkGallery(visitor, { screenshots = false } = {}) {
+  const projects = [
+    { slug: 'trackhrs', name: 'TrackHRS', image: '/images/work/trackhrs-mockup.webp' },
+    { slug: 'agentx', name: 'AgentX', image: '/images/work/agentx-mockup.webp' },
+    { slug: 'hysab-kytab', name: 'Hysab Kytab', image: '/images/work/hysab-official.webp' },
+  ]
+  const gallery = visitor.locator('#selected-work')
+  assert.equal(await gallery.locator('article').count(), projects.length, 'The gallery presents all three selected projects')
+
+  for (const project of projects) {
+    const article = gallery.locator('#project-' + project.slug)
+    assert.equal(await article.count(), 1, project.name + ' keeps its shareable anchor')
+    const visualLink = article.getByRole('link', { name: `Explore the ${project.name} case study`, exact: true })
+    const titleLink = article.getByRole('link', { name: project.name, exact: true })
+    assert.equal(await visualLink.getAttribute('href'), '/work/' + project.slug, project.name + ' image opens the matching case study')
+    assert.equal(await titleLink.getAttribute('href'), '/work/' + project.slug, project.name + ' title opens the matching case study')
+    const image = article.getByRole('img')
+    assert.equal(await image.count(), 1, project.name + ' has one descriptive product image')
+    assert.ok((await image.getAttribute('alt'))?.trim(), project.name + ' image has alternative text')
+    assert.ok(decodeURIComponent(await image.getAttribute('src')).includes(project.image), project.name + ' uses its own product artwork')
+
+    const destination = new URL(url)
+    destination.hash = 'project-' + project.slug
+    await visitor.goto(destination.href)
+    await visitor.waitForFunction((id) => {
+      const bounds = document.getElementById(id).getBoundingClientRect()
+      return location.hash === '#' + id && bounds.top >= -1 && bounds.top < innerHeight * 0.75
+    }, 'project-' + project.slug)
+    await image.evaluate((element) => element.decode())
+    assert.ok(await image.evaluate((element) => element.complete && element.naturalWidth > 0), project.name + ' artwork loads after anchor navigation')
+
+    await visualLink.focus()
+    assert.ok(await visualLink.evaluate((element) => document.activeElement === element && !element.closest('[inert]')), project.name + ' image link accepts keyboard focus')
+    await visitor.keyboard.press('Tab')
+    assert.ok(
+      await titleLink.evaluate((element) => {
+        const bounds = element.getBoundingClientRect()
+        return document.activeElement === element && !element.closest('[inert]') && bounds.top >= 0 && bounds.bottom <= innerHeight
+      }),
+      project.name + ' title follows its image in the keyboard order and remains on screen'
+    )
+
+    assert.ok(
+      await gallery.evaluate((element) => {
+        const width = document.documentElement.clientWidth
+        return (
+          document.documentElement.scrollWidth <= width + 1 &&
+          [...element.querySelectorAll('article')].every((article) => {
+            const bounds = article.getBoundingClientRect()
+            return bounds.left >= -1 && bounds.right <= width + 1
+          })
+        )
+      }),
+      'Gallery and page stay within the viewport at ' + visitor.viewportSize().width + 'px'
+    )
+    if (screenshots) await visitor.screenshot({ path: output + '/project-' + project.slug + '.png' })
   }
-  assert.ok(offsets[0] - offsets[1] > 0.06 && offsets[1] - offsets[2] > 0.06, 'The continuous line draws further into each of the three projects')
-  assert.ok(tipHeights[0] > 0.15 && tipHeights[2] < 0.98 && tipHeights.every((p, i) => !i || p - tipHeights[i - 1] > 0.12), 'The visible tip travels down the screen across each pinned project')
-  await wheelStage(visitor, '[data-project-track]', '.pj-stage', 0.45)
-  const returned = await readTip()
-  assert.ok(Math.abs(returned.remaining - offsets[1]) < 0.009 && Math.abs(returned.screenFraction - tipHeights[1]) < 0.012, 'Reversing to the second project restores the visible tip')
 }
 async function flyTo(visitor, leg, fraction) {
   const split = await visitor.locator('#flight').evaluate((section) => {
@@ -223,7 +251,7 @@ async function verifyArchitecture(visitor) {
 }
 const scrub = async (selector, p) => {
   await page.locator(selector).evaluate((el, v) => {
-    const stage = el.querySelector('.film-viewport, .pj-stage')
+    const stage = el.querySelector('.film-viewport')
     const top = el.getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(stage).top) || 0)
     scrollTo({ top: top + (el.offsetHeight - stage.offsetHeight) * v, behavior: 'instant' })
   }, p)
@@ -392,13 +420,7 @@ try {
     assert.ok(await page.locator('#experience-menu').evaluate((el) => el.contains(document.activeElement)))
   }
   await page.keyboard.press('Escape')
-  for (const [index, name] of ['trackhrs', 'agentx', 'hysab-kytab'].entries()) {
-    await scrub('[data-project-track]', (index + 0.22) / 2.65)
-    await page.locator('.pj-experience[data-active="' + index + '"]').waitFor()
-    assert.ok(await page.locator('[data-project-panel]').nth(index).getByRole('link').first().isVisible())
-    await shot('project-' + name)
-  }
-  await verifyWorkLine(page)
+  await verifyWorkGallery(page, { screenshots: true })
   await flyTo(page, 'approach', 0.4)
   await waitForFlightRenderer(page)
   await page.locator('#flight button[aria-label="Pause animation"]').click()
@@ -445,6 +467,7 @@ try {
     await shot('opening-' + size.width)
     await wheelAndSettle(page, Math.round(size.height * 0.62))
     assert.ok(await page.locator('#opening').evaluate((el) => parseFloat(el.style.getPropertyValue('--meter')) > 0.2), 'Scroll works at ' + size.width + '×' + size.height)
+    await verifyWorkGallery(page)
   }
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.setViewportSize({ width: 390, height: 844 })
@@ -479,7 +502,7 @@ try {
     const clip = document.querySelector('.film-reel-frame video')
     return !clip.paused && Math.abs(clip.currentTime - t) > 0.15
   }, reducedVideoTime)
-  await verifyWorkLine(page)
+  await verifyWorkGallery(page)
   await flyTo(page, 'approach', 0.57)
   await waitForFlightRenderer(page)
   await wait(500)
@@ -494,6 +517,7 @@ try {
   await staticPage.goto(url)
   assert.ok(await staticPage.locator('#opening [data-renderer="fallback"]').isVisible())
   assert.ok(await staticPage.locator('#opening').evaluate((el) => el.offsetHeight <= innerHeight + 2))
+  await verifyWorkGallery(staticPage)
   await staticContext.close()
   const fallbackContext = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: 'no-preference' })
   await fallbackContext.addInitScript(() => {
@@ -538,7 +562,7 @@ try {
   assert.deepEqual(rendererErrors, [])
   await fallbackContext.close()
   assert.deepEqual(errors, [])
-  console.log('Verified eased wheel input and reversal, autoplay on visibility, a continuous line through all projects, five scroll-driven interiors on one canvas, reduced motion, keyboard navigation and the projected 2D fallback.')
+  console.log('Verified eased wheel input and reversal, autoplay on visibility, project gallery links, artwork, deep links, keyboard access and responsive layout, five scroll-driven interiors on one canvas, reduced motion and the projected 2D fallback.')
 } finally {
   await browser.close()
 }

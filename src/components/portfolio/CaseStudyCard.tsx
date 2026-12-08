@@ -50,7 +50,7 @@ export function ProjectVisual({ slug, preload = false }: { slug: string; preload
 export default function CaseStudyCard({ study, size = 'default', className = '', preload = false }: { study: CaseStudy; size?: 'default' | 'large'; className?: string; preload?: boolean }) {
   const p = projectPresentation[study.slug]
   return (
-    <article className={'project-card ' + (size === 'large' ? 'project-featured ' : '') + className}>
+    <article className={'project-card ' + (size === 'large' ? 'project-featured ' : '') + className} data-motion-card="">
       <Link href={'/work/' + study.slug} className="project-visual-link" aria-label={'View ' + study.hero.title + ' case study'} style={{ background: p?.color }}>
         <ProjectVisual slug={study.slug} preload={preload} />
         <span className="project-open">

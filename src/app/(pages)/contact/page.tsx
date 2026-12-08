@@ -1,4 +1,5 @@
-﻿import Arrow from '@/components/ui/Arrow'
+﻿import ScrollSculptureHero from '@/components/experience/ScrollSculptureHero'
+import Arrow from '@/components/ui/Arrow'
 import { getClientService } from '@/content/client-services'
 import { site } from '@/content/site'
 import type { Metadata } from 'next'
@@ -33,25 +34,49 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
   const selectedService = getClientService((await searchParams).service)
 
   return (
-    <>
+    <div className="studio-contact-page">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
-      <section className="studio-contact-hero">
+      <ScrollSculptureHero variant="contact" nextId="project-enquiry">
+        <p className="studio-page-kicker">
+          <span aria-hidden="true" /> It starts with a conversation
+        </p>
+        <h1 className="studio-page-title">
+          Good ideas.
+          <br />
+          <em>Start here.</em>
+        </h1>
+        <p className="sculpture-hero-description">A new product, a better website, or an extra pair of hands for your agency. Tell me what you have in mind.</p>
+        <div className="sculpture-hero-actions">
+          <a href="#project-enquiry" className="button-primary">
+            Send a brief <Arrow diagonal />
+          </a>
+          <a href={site.socials.calendly} target="_blank" rel="noreferrer" className="text-link">
+            Book a 30-minute call <Arrow diagonal />
+          </a>
+        </div>
+      </ScrollSculptureHero>
+      <div className="contact-conversation-strip container" aria-label="How we get started">
+        <p>
+          <span>01</span> Share the context.
+        </p>
+        <p>
+          <span>02</span> Find the right next step.
+        </p>
+        <p>
+          <span>03</span> Make a plan together.
+        </p>
+      </div>
+      <section id="project-enquiry" className="studio-project-enquiry sculpture-content-target" aria-labelledby="project-enquiry-heading" data-motion-section="">
         <div className="studio-contact-grid container">
-          <div className="studio-contact-copy">
-            <p className="studio-page-kicker">
-              <span aria-hidden="true" /> It starts with a conversation
-            </p>
-            <h1 className="studio-page-title">
-              Your next
-              <br />
-              big thing.
-              <br />
-              <em>Let’s talk.</em>
-            </h1>
-            <p className="studio-contact-description">A new product, a better website, or an extra pair of hands for your agency. Tell me what you have in mind.</p>
-            <a href={site.socials.calendly} target="_blank" rel="noreferrer" className="button-primary service-contact-button">
-              Book a 30-minute call <Arrow diagonal />
-            </a>
+          <div className="studio-contact-copy" data-motion-card="">
+            <div className="studio-page-section-heading">
+              <p className="studio-page-kicker">The first conversation</p>
+              <h2>
+                A few details.
+                <br />
+                <em>A useful next step.</em>
+              </h2>
+            </div>
             <div className="studio-contact-direct">
               <p className="text-default-500 text-xs font-medium">Prefer email?</p>
               <a href={`mailto:${site.email}`} className="text-default-900 decoration-default-300 hover:text-primary mt-2 inline-block text-base font-medium break-all underline underline-offset-4 transition-colors">
@@ -70,13 +95,14 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
                 </a>
               </div>
             </div>
+            <p className="contact-brief-note">An early idea is enough. Tell me who it is for, what needs to work better, and where you are now.</p>
           </div>
           <div className="studio-enquiry-panel">
             <div className="studio-enquiry-top">
               <span>YOUR NEXT CHAPTER</span>
               <Arrow diagonal />
             </div>
-            <h2>A little about your project.</h2>
+            <h2 id="project-enquiry-heading">A little about your project.</h2>
             <p className="studio-enquiry-intro">Straight to my inbox. I&apos;ll get back to you personally.</p>
             {selectedService && (
               <p className="service-contact-selected">
@@ -87,9 +113,9 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
           </div>
         </div>
       </section>
-      <section className="studio-contact-faq">
+      <section className="studio-contact-faq" data-motion-section="">
         <div className="studio-contact-faq-grid container">
-          <div>
+          <div data-motion-card="">
             <p className="studio-page-kicker">A few useful details</p>
             <h2>
               Before we
@@ -102,7 +128,7 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
           </div>
           <div>
             {faqs.map((faq) => (
-              <details key={faq.question} className="group border-default-200 border-b py-5 first:border-t">
+              <details key={faq.question} className="group border-default-200 border-b py-5 first:border-t" data-motion-card="">
                 <summary className="text-default-900 flex cursor-pointer list-none items-center justify-between gap-5 text-base font-medium [&::-webkit-details-marker]:hidden">
                   {faq.question}
                   <span aria-hidden="true" className="text-primary shrink-0 text-xl font-normal transition-transform group-open:rotate-45">
@@ -115,6 +141,6 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
           </div>
         </div>
       </section>
-    </>
+    </div>
   )
 }

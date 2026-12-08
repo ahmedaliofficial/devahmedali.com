@@ -16,6 +16,7 @@ const destinations = [
 
 export default function ExperienceNav() {
   const pathname = usePathname()
+  const cinematic = ['/work', '/services', '/expertise', '/contact', '/blog'].includes(pathname) || pathname.startsWith('/blog/tag/') || pathname.startsWith('/blog/page/')
   const [menuPath, setMenuPath] = useState<string | null>(null)
   const open = menuPath === pathname
   const dialog = useRef<HTMLDialogElement>(null)
@@ -42,7 +43,7 @@ export default function ExperienceNav() {
 
   return (
     <>
-      <header className={pathname === '/' ? 'exp-nav exp-nav-home' : 'exp-nav'}>
+      <header className={pathname === '/' ? 'exp-nav exp-nav-home' : pathname === '/about' ? 'exp-nav exp-nav-about' : cinematic ? 'exp-nav exp-nav-cinematic' : 'exp-nav'}>
         <Link href="/" className="exp-wordmark" aria-label={`${site.name} home`}>
           ahmed ali<span aria-hidden="true">✳</span>
         </Link>

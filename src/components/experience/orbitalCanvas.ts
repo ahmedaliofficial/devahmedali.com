@@ -1,5 +1,5 @@
 type Vec3 = [number, number, number]
-type Finish = 'coral' | 'ivory' | 'steel' | 'graphite' | 'bronze'
+type Finish = 'silver' | 'ceramic' | 'steel' | 'graphite' | 'blue'
 type Face = { indices: number[]; normal: Vec3; normalTangent?: Vec3; finish: Finish }
 type Sector = { angle: number; vertices: Vec3[]; faces: Face[]; projected: Float64Array }
 type Ring = { tilt: Vec3; speed: number; magnification: number; sectors: Sector[] }
@@ -12,31 +12,31 @@ const smooth = (a: number, b: number, t: number) => {
   return u * u * (3 - 2 * u)
 }
 const finishes: Record<Finish, [Vec3, Vec3]> = {
-  coral: [
-    [57, 18, 11],
-    [234, 107, 61],
+  silver: [
+    [35, 42, 54],
+    [206, 218, 233],
   ],
-  ivory: [
-    [77, 70, 61],
-    [249, 236, 206],
+  ceramic: [
+    [66, 73, 86],
+    [235, 241, 251],
   ],
   steel: [
-    [44, 40, 40],
-    [193, 183, 165],
+    [29, 36, 48],
+    [150, 168, 193],
   ],
   graphite: [
-    [20, 17, 20],
-    [79, 75, 78],
+    [11, 15, 22],
+    [66, 77, 95],
   ],
-  bronze: [
-    [63, 40, 26],
-    [206, 147, 92],
+  blue: [
+    [22, 29, 65],
+    [92, 116, 232],
   ],
 }
 
 function shade(finish: Finish, nx: number, ny: number, nz: number, ambient: Vec3, reflection: Vec3, shellColor: Vec3) {
   const shadow = finishes[finish][0]
-  const base = finish === 'coral' ? shellColor : finishes[finish][1]
+  const base = finish === 'silver' ? shellColor : finishes[finish][1]
   const diffuse = Math.max(0, -0.46 * nx + 0.63 * ny + 0.63 * nz)
   const bounce = Math.max(0, 0.86 * nx - 0.25 * ny + 0.44 * nz)
   const value = clamp(0.12 + 0.69 * diffuse + 0.24 * bounce + 0.1 * ny)
@@ -52,23 +52,24 @@ function shade(finish: Finish, nx: number, ny: number, nz: number, ambient: Vec3
 }
 
 function makeRing(radius: number, width: number, thickness: number, count: number, finish: Finish, tilt: Vec3, speed: number, magnification: number): Ring {
-  const sides = Math.ceil(80 / count)
-  const bevel = Math.min(width * 0.19, thickness * 0.23)
+  const sides = Math.ceil(88 / count)
+  const bevel = Math.min(width * 0.34, thickness * 0.34)
   const inner = radius - width
   const half = thickness / 2
   const profile = [
-    [radius - bevel, half],
-    [inner + bevel, half],
-    [inner, half - bevel],
-    [inner, -half + bevel],
-    [inner + bevel, -half],
-    [radius - bevel, -half],
-    [radius, -half + bevel],
-    [radius, half - bevel],
-  ]
+    [radius - bevel, half - bevel],
+    [inner + bevel, half - bevel],
+    [inner + bevel, -half + bevel],
+    [radius - bevel, -half + bevel],
+  ].flatMap(([r, z], side) =>
+    Array.from({ length: 3 }, (_, step) => {
+      const angle = ((side + step / 2) * Math.PI) / 2
+      return [r + Math.cos(angle) * bevel, z + Math.sin(angle) * bevel]
+    })
+  )
   const sectors = Array.from({ length: count }, (_, segment) => {
     const center = ((segment + 0.5) * TAU) / count
-    const gap = count > 2 ? 0.095 : 0.065
+    const gap = 0.09
     const start = (segment * TAU) / count + gap / 2
     const span = TAU / count - gap
     const vertices: Vec3[] = []
@@ -91,7 +92,7 @@ function makeRing(radius: number, width: number, thickness: number, count: numbe
           indices: [i + edge, j + edge, j + next, i + next],
           normal: [(Math.cos(mid) * dz) / n, (Math.sin(mid) * dz) / n, -dr / n],
           normalTangent: dz ? [(-Math.sin(mid) * dz * span) / (n * sides * 2), (Math.cos(mid) * dz * span) / (n * sides * 2), 0] : undefined,
-          finish: edge === 2 && finish !== 'graphite' ? 'bronze' : finish,
+          finish: segment % 2 && finish === 'graphite' ? 'silver' : finish,
         })
       }
     }
@@ -100,23 +101,6 @@ function makeRing(radius: number, width: number, thickness: number, count: numbe
       const angle = start + end * span
       const offset = end * sides * profile.length
       faces.push({ indices: profile.map((_, i) => offset + i), normal: [-Math.sin(angle) * sign, Math.cos(angle) * sign, 0], finish: 'steel' })
-    }
-    // Engraved index marks are embedded in the front face and move with each physical sector.
-    const ticks = finish === 'graphite' ? 14 : 5
-    for (let tick = 0; tick < ticks; tick++) {
-      const angle = start + (span * (tick + 0.65)) / (ticks + 0.3)
-      const length = width * (tick % 4 === 0 ? 0.45 : 0.22)
-      const startIndex = vertices.length
-      const a = radius - bevel * 1.25
-      const b = a - length
-      for (const [r, da] of [
-        [a, -0.006],
-        [a, 0.006],
-        [b, 0.006],
-        [b, -0.006],
-      ])
-        vertices.push([Math.cos(angle + da) * r, Math.sin(angle + da) * r, half + 0.004])
-      faces.push({ indices: [startIndex, startIndex + 1, startIndex + 2, startIndex + 3], normal: [0, 0, 1], finish: finish === 'graphite' ? 'ivory' : 'graphite' })
     }
     return { angle: center, vertices, faces, projected: new Float64Array(vertices.length * 3) }
   })
@@ -135,39 +119,33 @@ function orientation(rx: number, ry: number, rz: number) {
 
 /** Perspective projection and a depth-sorted hard-surface model for browsers without a 3D context. */
 export function createOrbitalCanvas(context: CanvasRenderingContext2D) {
-  const rings = [
-    makeRing(2.55, 0.34, 0.47, 3, 'coral', [0.75, -0.51, -0.37], 0.36, 2.55),
-    makeRing(2.16, 0.26, 0.33, 3, 'ivory', [-0.84, 0.49, 0.35], -0.44, 2.0),
-    makeRing(1.73, 0.23, 0.22, 2, 'steel', [0.35, 1.01, -0.5], 0.5, 1.63),
-    makeRing(1.34, 0.26, 0.26, 3, 'graphite', [-0.48, -0.29, 0.61], -0.65, 1.4),
-    makeRing(0.98, 0.12, 0.16, 2, 'bronze', [0.91, 0.45, 0.13], 0.7, 1.16),
-  ]
+  const rings = [makeRing(2.75, 0.54, 0.48, 2, 'graphite', [0.75, -0.51, -0.37], 0.31, 2.55), makeRing(2.065, 0.43, 0.45, 2, 'ceramic', [-0.84, 0.49, 0.35], -0.39, 2.0), makeRing(1.41, 0.32, 0.34, 2, 'steel', [0.35, 1.01, -0.5], 0.48, 1.63)]
   const surfaces: Surface[] = []
   let width = 1,
     height = 1
   let backdrop: CanvasGradient
   let lastSwatch = -1
   const ambient: Vec3 = [0, 0, 0]
-  const reflection: Vec3 = [255, 242, 222]
-  const shellColor: Vec3 = [234, 107, 61]
+  const reflection: Vec3 = [243, 248, 255]
+  const shellColor: Vec3 = [206, 218, 233]
   const studioLight: Vec3[][] = [
     [
-      [70, 48, 42],
-      [38, 29, 32],
-      [21, 20, 25],
-      [13, 13, 18],
+      [24, 27, 34],
+      [16, 18, 24],
+      [10, 12, 17],
+      [6, 7, 10],
     ],
     [
-      [89, 48, 61],
-      [57, 29, 54],
-      [29, 20, 36],
-      [26, 15, 26],
+      [27, 31, 40],
+      [18, 21, 28],
+      [11, 13, 19],
+      [7, 8, 12],
     ],
     [
-      [40, 46, 87],
-      [35, 34, 69],
-      [22, 22, 45],
-      [11, 14, 30],
+      [21, 27, 41],
+      [16, 21, 31],
+      [10, 14, 22],
+      [6, 8, 13],
     ],
   ]
   let centerX = 0,
@@ -186,49 +164,49 @@ export function createOrbitalCanvas(context: CanvasRenderingContext2D) {
     if (swatch === lastSwatch) return
     lastSwatch = swatch
     const phase = swatch / 255
-    const plum = smooth(0.03, 0.53, phase)
+    const silver = smooth(0.03, 0.53, phase)
     const indigo = smooth(0.47, 0.94, phase)
-    const mid = plum * (1 - indigo)
-    const warm = 1 - mid - indigo
-    ambient[0] = 18 * mid + 5 * indigo
-    ambient[1] = -3 * mid + 5 * indigo
-    ambient[2] = 21 * mid + 37 * indigo
-    reflection[0] = 255 - 51 * indigo
-    reflection[1] = 242 - 24 * mid - 19 * indigo
-    reflection[2] = 222 + 17 * mid + 33 * indigo
-    shellColor[0] = 234 * warm + 245 * mid + 140 * indigo
-    shellColor[1] = 107 * warm + 161 * mid + 137 * indigo
-    shellColor[2] = 61 * warm + 111 * mid + 227 * indigo
+    const mid = silver * (1 - indigo)
+    const neutral = 1 - mid - indigo
+    ambient[0] = 2 * mid + 2 * indigo
+    ambient[1] = 4 * mid + 5 * indigo
+    ambient[2] = 8 * mid + 13 * indigo
+    reflection[0] = 243 - 22 * indigo
+    reflection[1] = 248 - 12 * indigo
+    reflection[2] = 255
+    shellColor[0] = 206 * neutral + 221 * mid + 181 * indigo
+    shellColor[1] = 218 * neutral + 228 * mid + 199 * indigo
+    shellColor[2] = 233 * neutral + 240 * mid + 229 * indigo
     backdrop = context.createRadialGradient(width * 0.43, height * 0.4, 0, width * 0.52, height * 0.47, Math.max(width, height) * 0.69)
     for (const [i, stop] of [0, 0.37, 0.75, 1].entries()) {
-      const channels = studioLight[0][i].map((channel, j) => Math.round(channel * warm + studioLight[1][i][j] * mid + studioLight[2][i][j] * indigo))
+      const channels = studioLight[0][i].map((channel, j) => Math.round(channel * neutral + studioLight[1][i][j] * mid + studioLight[2][i][j] * indigo))
       backdrop.addColorStop(stop, 'rgb(' + channels.join(',') + ')')
     }
   }
 
   function drawCore(x: number, y: number, r: number, spin: number) {
     const core = context.createRadialGradient(x - 0.38 * r, y - 0.46 * r, r * 0.02, x + r * 0.09, y + r * 0.12, r * 1.12)
-    core.addColorStop(0, '#ffe8bd')
-    core.addColorStop(0.15, '#ffb87d')
-    core.addColorStop(0.36, '#df6e3d')
-    core.addColorStop(0.59, '#af4927')
-    core.addColorStop(0.8, '#5b281f')
-    core.addColorStop(0.96, '#281c20')
-    core.addColorStop(1, '#b76644')
+    core.addColorStop(0, '#f0f5ff')
+    core.addColorStop(0.15, '#d2dce9')
+    core.addColorStop(0.36, '#788799')
+    core.addColorStop(0.59, '#404a5b')
+    core.addColorStop(0.8, '#202734')
+    core.addColorStop(0.96, '#111620')
+    core.addColorStop(1, '#647795')
     context.beginPath()
     context.arc(x, y, r, 0, TAU)
     context.fillStyle = core
     context.fill()
     context.save()
     context.clip()
-    // Project recessed vents onto the rotating hub's visible hemisphere.
+    // A single blue inlay follows the smooth core's orientation.
     const axis = orientation(0.62 + Math.sin(spin * 0.43) * 0.26, spin, -0.32)
-    const vent = context.createLinearGradient(x - r, y, x + r, y)
-    vent.addColorStop(0, '#301b19')
-    vent.addColorStop(0.27, '#60453c')
-    vent.addColorStop(0.57, '#1b171b')
-    vent.addColorStop(1, '#332320')
-    for (const latitude of [-0.84, -0.53, -0.22, 0.09, 0.4, 0.71]) {
+    const inlay = context.createLinearGradient(x - r, y, x + r, y)
+    inlay.addColorStop(0, '#394aaa')
+    inlay.addColorStop(0.37, '#a0b4ff')
+    inlay.addColorStop(0.7, '#566edb')
+    inlay.addColorStop(1, '#283a88')
+    for (const latitude of [0]) {
       const path = new Path2D()
       let penDown = false
       for (let i = 0; i <= 80; i++) {
@@ -245,38 +223,9 @@ export function createOrbitalCanvas(context: CanvasRenderingContext2D) {
         }
         penDown = sz >= 0
       }
-      const grooveWidth = Math.max(0.8, r * 0.145 * Math.cos(latitude))
-      context.lineWidth = grooveWidth
-      context.strokeStyle = vent
+      context.lineWidth = Math.max(1, r * 0.055)
+      context.strokeStyle = inlay
       context.stroke(path)
-      context.translate(0, grooveWidth * 0.47)
-      context.lineWidth = Math.max(0.6, r * 0.017)
-      context.strokeStyle = '#ffbe83'
-      context.stroke(path)
-      context.translate(0, -grooveWidth * 0.47)
-    }
-    // A recessed metal pivot follows the rotation of the core itself.
-    if (axis[7] > 0.08) {
-      const capX = x + r * 0.95 * axis[1]
-      const capY = y - r * 0.95 * axis[4]
-      context.translate(capX, capY)
-      context.rotate(Math.atan2(-axis[4], axis[1]) + Math.PI / 2)
-      context.scale(1, axis[7])
-      const cap = context.createLinearGradient(0, -r * 0.19, 0, r * 0.19)
-      cap.addColorStop(0, '#fff0cf')
-      cap.addColorStop(0.32, '#bb9979')
-      cap.addColorStop(0.55, '#504340')
-      cap.addColorStop(1, '#e2bea0')
-      for (const [radius, fill] of [
-        [0.18, cap],
-        [0.125, '#252125'],
-        [0.07, cap],
-      ] as const) {
-        context.beginPath()
-        context.arc(0, 0, r * radius, 0, TAU)
-        context.fillStyle = fill
-        context.fill()
-      }
     }
     context.restore()
   }

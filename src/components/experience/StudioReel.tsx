@@ -131,7 +131,8 @@ export default function StudioReel() {
             <stop stopColor="#c7744a" />
             <stop offset=".42" stopColor="#9b689c" />
             <stop offset=".77" stopColor="#5455d6" />
-            <stop offset="1" stopColor="#3546ec" />
+            <stop offset=".9" stopColor="#3546ec" />
+            <stop offset="1" stopColor="#3546ec" stopOpacity="0" />
           </linearGradient>
         </defs>
         <path pathLength="1" stroke="url(#reel-ink-color)" d="M-48 54 C192 82 685 148 630 262 C596 340 68 353 110 448 C156 548 626 524 956 594 C1194 646 1368 677 1384 794 C1400 901 1378 1008 1303 1064 C1230 1115 940 1150 918 1180" />

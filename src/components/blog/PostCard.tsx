@@ -12,7 +12,7 @@ const PostCard = ({ post, variant = 'index' }: PostCardProps) => {
   const Heading = variant === 'index' ? 'h2' : 'h3'
 
   return (
-    <Link href={`/blog/${post.slug}`} className={`studio-post-card studio-post-card-${variant}`}>
+    <Link href={`/blog/${post.slug}`} data-motion-card={post.slug} className={`studio-post-card studio-post-card-${variant}`}>
       <div className="studio-post-meta">
         <time dateTime={post.date}>{formatPostDate(post.date)}</time>
         <span aria-hidden="true">·</span>

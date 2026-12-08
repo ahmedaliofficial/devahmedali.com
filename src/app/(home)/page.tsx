@@ -31,7 +31,8 @@ export default function Page() {
         <svg className="practice-trace" aria-hidden="true" viewBox="0 0 1000 640" preserveAspectRatio="none">
           <defs>
             <linearGradient id="practice-ink-color" x2="0" y2="1">
-              <stop stopColor="#306e79" />
+              <stop stopColor="#306e79" stopOpacity="0" />
+              <stop offset=".12" stopColor="#306e79" />
               <stop offset=".74" stopColor="#484e9a" />
               <stop offset="1" stopColor="#161823" />
             </linearGradient>

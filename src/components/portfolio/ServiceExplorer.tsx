@@ -33,7 +33,7 @@ export default function ServiceExplorer({ initialId }: { initialId?: string }) {
 
   return (
     <div className="service-explorer">
-      <div className="service-picker" role="group" aria-label="Choose a service">
+      <div className="service-picker" role="group" aria-label="Choose a service" data-motion-card="">
         {clientServices.map((service) => (
           <button key={service.slug} type="button" aria-pressed={selected.slug === service.slug} aria-controls="service-detail" onClick={() => selectService(service.slug)} className="service-choice">
             <span className="service-choice-number" aria-hidden="true">
@@ -47,7 +47,7 @@ export default function ServiceExplorer({ initialId }: { initialId?: string }) {
       <p className="sr-only" role="status">
         Showing {selected.title}.
       </p>
-      <section id="service-detail" className="service-detail" aria-labelledby="service-detail-heading">
+      <section id="service-detail" className="service-detail" aria-labelledby="service-detail-heading" data-motion-card="">
         <div className="service-detail-topline">
           <span className="service-kicker">What we can build</span>
           <span className="service-detail-number" aria-hidden="true">

@@ -1,0 +1,44 @@
+/* Progressive enhancement: content stays visible until the observer opts it in. */
+@media (prefers-reduced-motion: no-preference) {
+  .inner-page-motion [data-motion-state] {
+    transition:
+      opacity 600ms ease var(--reveal-delay, 0ms),
+      translate 700ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+      background 180ms ease,
+      border-color 180ms ease,
+      box-shadow 250ms ease;
+  }
+
+  .inner-page-motion [data-motion-state='pending'] {
+    opacity: 0;
+    translate: 0 26px;
+  }
+
+  .inner-page-motion [data-motion-state='visible'] {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  .inner-page-motion [data-motion-state]:focus-within {
+    opacity: 1;
+    translate: 0 0;
+    transition: none;
+  }
+}
+
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .inner-page-motion [data-motion-parallax] {
+    translate: 0 var(--parallax-shift, 0px);
+    scale: 1.04;
+  }
+}
+
+@media print {
+  .inner-page-motion [data-motion-state],
+  .inner-page-motion [data-motion-parallax] {
+    opacity: 1 !important;
+    translate: none !important;
+    scale: none !important;
+    transition: none !important;
+  }
+}

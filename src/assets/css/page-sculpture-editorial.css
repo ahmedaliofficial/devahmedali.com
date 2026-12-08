@@ -1,0 +1,78 @@
+/* Editorial copy inside the full-screen, scroll-driven scenes. */
+.editorial-sculpture-copy {
+  min-width: 0;
+}
+
+.writing-scroll-hero .studio-writing-heading {
+  display: block;
+  margin-top: 26px;
+}
+
+.writing-scroll-hero .studio-writing-heading h1,
+.expertise-scroll-hero .studio-page-title {
+  font-size: clamp(48px, 6.2vw, 88px);
+  line-height: 1.04;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.writing-scroll-hero .studio-writing-heading > p,
+.studio-expertise-description {
+  max-width: 530px;
+  margin-top: 26px;
+  padding-bottom: 0;
+  color: var(--portfolio-muted);
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.editorial-sculpture-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.studio-writing-index--scroll {
+  padding-top: 32px;
+  scroll-margin-top: 86px;
+}
+
+.studio-writing-index--scroll .studio-writing-edition {
+  margin-top: 0;
+}
+
+@media (max-width: 900px) {
+  .writing-scroll-hero .studio-writing-heading h1,
+  .expertise-scroll-hero .studio-page-title {
+    font-size: clamp(42px, 6vw, 64px);
+  }
+}
+
+@media (max-width: 767px) {
+  .writing-scroll-hero .studio-writing-heading {
+    margin-top: 22px;
+  }
+
+  .writing-scroll-hero .studio-writing-heading h1,
+  .expertise-scroll-hero .studio-page-title {
+    font-size: clamp(40px, 10vw, 64px);
+  }
+
+  .writing-scroll-hero .studio-writing-heading > p,
+  .studio-expertise-description {
+    margin-top: 22px;
+    font-size: 15px;
+    line-height: 1.75;
+  }
+
+  .editorial-sculpture-actions {
+    margin-top: 24px;
+  }
+
+  .studio-writing-index--scroll {
+    padding-top: 20px;
+  }
+}

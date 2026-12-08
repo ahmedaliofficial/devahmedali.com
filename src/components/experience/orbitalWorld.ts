@@ -1,11 +1,10 @@
 import * as THREE from 'three'
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 
 const turn = Math.PI * 2
 const smooth = THREE.MathUtils.smoothstep
 const mix = THREE.MathUtils.lerp
 
-/** A solid annular sector, with a fillet along the lips and flat machined ends. */
+/** A softly rounded solid band, split into independent sculptural arcs. */
 function sector(radius: number, breadth: number, depth: number, start: number, end: number, fillet: number) {
   const inner = radius - breadth / 2
   const outer = radius + breadth / 2
@@ -18,8 +17,8 @@ function sector(radius: number, breadth: number, depth: number, start: number, e
     [outer - corner, -half + corner],
   ]
   const profile = centres.flatMap(([r, z], side) =>
-    Array.from({ length: 4 }, (_, step) => {
-      const angle = ((side + step / 3) * Math.PI) / 2
+    Array.from({ length: 6 }, (_, step) => {
+      const angle = ((side + step / 5) * Math.PI) / 2
       const nr = Math.cos(angle)
       const nz = Math.sin(angle)
       return { r: r + corner * nr, z: z + corner * nz, nr, nz }
@@ -30,7 +29,7 @@ function sector(radius: number, breadth: number, depth: number, start: number, e
   const uvs: number[] = []
   const indices: number[] = []
   const sides = profile.length
-  const steps = Math.max(5, Math.ceil((end - start) * 19))
+  const steps = Math.max(5, Math.ceil((end - start) * 24))
   for (let i = 0; i <= steps; i++) {
     const angle = mix(start, end, i / steps)
     const x = Math.cos(angle)
@@ -83,9 +82,9 @@ function brushedFinish() {
     return seed / 4294967296
   }
   for (let y = 0; y < size; y++) {
-    const line = 170 + random() * 64
+    const line = 214 + random() * 24
     for (let x = 0; x < size; x++) {
-      const gray = Math.round(line + random() * 20)
+      const gray = Math.round(line + random() * 8)
       pixels.set([gray, gray, gray, 255], (y * size + x) * 4)
     }
   }
@@ -104,10 +103,10 @@ function studioReflection(renderer: THREE.WebGLRenderer) {
   const pixels = new Uint16Array(width * height * 4)
   // Rectangular softboxes give the rotating ceramic and metal different specular signatures.
   const boxes = [
-    [-0.8, 0.72, 0.58, 0.16, 6.0, 5.1, 4.15],
+    [-0.8, 0.72, 0.68, 0.18, 6.0, 6.1, 6.4],
     [1.7, 0.14, 0.19, 0.74, 4.5, 5.3, 6.5],
-    [-2.7, 0.05, 0.19, 0.65, 4.2, 1.15, 0.45],
-    [2.9, -0.5, 0.85, 0.075, 2.8, 2.3, 1.9],
+    [-2.7, 0.05, 0.12, 0.65, 1.5, 2.15, 4.0],
+    [2.9, -0.5, 0.85, 0.075, 2.6, 2.8, 3.2],
   ]
   for (let y = 0; y < height; y++) {
     const latitude = ((y + 0.5) / height - 0.5) * Math.PI
@@ -115,8 +114,8 @@ function studioReflection(renderer: THREE.WebGLRenderer) {
       const longitude = ((x + 0.5) / width - 0.5) * turn
       const ambient = 0.05 + 0.14 * Math.max(0, Math.sin(latitude))
       let red = ambient,
-        green = ambient * 0.89,
-        blue = ambient * 0.84
+        green = ambient * 1.02,
+        blue = ambient * 1.12
       for (const [azimuth, elevation, extentX, extentY, r, g, b] of boxes) {
         const yaw = Math.atan2(Math.sin(longitude - azimuth), Math.cos(longitude - azimuth)) / extentX
         const pitch = (latitude - elevation) / extentY
@@ -153,8 +152,8 @@ export function createOrbitalWorld(renderer: THREE.WebGLRenderer) {
   scene.environment = environment.texture
   renderer.outputColorSpace = THREE.SRGBColorSpace
   renderer.toneMapping = THREE.ACESFilmicToneMapping
-  renderer.toneMappingExposure = 1.02
-  renderer.setClearColor(0x171419, 1)
+  renderer.toneMappingExposure = 1.08
+  renderer.setClearColor(0x090a0d, 1)
   const main = new THREE.Group()
   scene.add(main)
 
@@ -173,10 +172,10 @@ export function createOrbitalWorld(renderer: THREE.WebGLRenderer) {
         float rim = exp(-dot(p-vec2(.72,.17),p-vec2(.72,.17))*3.8);
         float day = smoothstep(.08,.50,travel);
         float dusk = smoothstep(.48,.95,travel);
-        vec3 edge = mix(mix(vec3(.046,.048,.059),vec3(.103,.059,.102),day),vec3(.042,.055,.117),dusk);
-        vec3 centre = mix(mix(vec3(.175,.121,.102),vec3(.35,.19,.24),day),vec3(.155,.18,.34),dusk);
+        vec3 edge = mix(mix(vec3(.018,.020,.025),vec3(.021,.024,.031),day),vec3(.018,.022,.034),dusk);
+        vec3 centre = mix(mix(vec3(.071,.078,.092),vec3(.082,.092,.112),day),vec3(.058,.071,.108),dusk);
         vec3 c = mix(edge,centre,key);
-        c += rim * mix(vec3(.012,.036,.046),vec3(.06,.023,.082),day);
+        c += rim * mix(vec3(.005,.009,.018),vec3(.008,.013,.029),day);
         gl_FragColor = vec4(c,1.);
       }`,
   })
@@ -185,7 +184,7 @@ export function createOrbitalWorld(renderer: THREE.WebGLRenderer) {
   background.renderOrder = -10
   scene.add(background)
 
-  const key = new THREE.DirectionalLight('#fff0d9', 3.45)
+  const key = new THREE.DirectionalLight('#f1f5ff', 3.45)
   key.position.set(-3, 5, 7)
   renderer.shadowMap.enabled = true
   renderer.shadowMap.type = THREE.PCFShadowMap
@@ -198,32 +197,28 @@ export function createOrbitalWorld(renderer: THREE.WebGLRenderer) {
   key.shadow.radius = 2.0
   const rim = new THREE.DirectionalLight('#cbe3ff', 2.6)
   rim.position.set(4, 1.8, -4)
-  const bounce = new THREE.DirectionalLight('#ff7548', 1.1)
+  const bounce = new THREE.DirectionalLight('#627cbd', 0.65)
   bounce.position.set(-3, -2.8, 0)
-  scene.add(key, rim, bounce, new THREE.AmbientLight('#e4c6aa', 0.26))
+  scene.add(key, rim, bounce, new THREE.AmbientLight('#c5cfdf', 0.26))
 
   const finish = brushedFinish()
-  const copper = new THREE.MeshStandardMaterial({ color: '#ce4d2b', metalness: 0.68, roughness: 0.33, roughnessMap: finish, bumpMap: finish, bumpScale: 0.002 })
-  const tangerine = new THREE.MeshStandardMaterial({ color: '#ff7d3a', metalness: 0.48, roughness: 0.25 })
-  const porcelain = new THREE.MeshStandardMaterial({ color: '#ddcdb4', metalness: 0.15, roughness: 0.28 })
-  const titanium = new THREE.MeshStandardMaterial({ color: '#4f555d', metalness: 0.91, roughness: 0.31, roughnessMap: finish })
-  const champagne = new THREE.MeshStandardMaterial({ color: '#ceaa7b', metalness: 0.9, roughness: 0.32, roughnessMap: finish })
-  const graphite = new THREE.MeshStandardMaterial({ color: '#22252a', metalness: 0.66, roughness: 0.32 })
-  const ignition = new THREE.MeshStandardMaterial({ color: '#ffa14b', emissive: '#ff5726', emissiveIntensity: 0.5, metalness: 0.64, roughness: 0.25 })
+  const silver = new THREE.MeshPhysicalMaterial({ color: '#bdc5d0', metalness: 0.96, roughness: 0.2, roughnessMap: finish, clearcoat: 0.45, clearcoatRoughness: 0.16 })
+  const porcelain = new THREE.MeshPhysicalMaterial({ color: '#e0e5ed', metalness: 0.12, roughness: 0.22, clearcoat: 0.7, clearcoatRoughness: 0.14 })
+  const titanium = new THREE.MeshPhysicalMaterial({ color: '#626d80', metalness: 0.94, roughness: 0.25, roughnessMap: finish, clearcoat: 0.35 })
+  const graphite = new THREE.MeshPhysicalMaterial({ color: '#20242d', metalness: 0.76, roughness: 0.2, clearcoat: 0.7, clearcoatRoughness: 0.12 })
+  const accent = new THREE.MeshPhysicalMaterial({ color: '#5368df', emissive: '#3447ba', emissiveIntensity: 0.16, metalness: 0.62, roughness: 0.24, clearcoat: 0.6 })
   const paletteInputs: [THREE.Color, string, string, string][] = [
-    [copper.color, '#ce4d2b', '#ed9965', '#716fce'],
-    [porcelain.color, '#ddcdb4', '#f2d4bb', '#dad9ef'],
-    [champagne.color, '#ceaa7b', '#dda179', '#a4b9dd'],
-    [titanium.color, '#4f555d', '#716478', '#777cad'],
-    [rim.color, '#cbe3ff', '#ffc0cb', '#abb8ff'],
-    [bounce.color, '#ff7548', '#ff8b68', '#9a84ff'],
+    [silver.color, '#bdc5d0', '#d1d8e2', '#a5b3cf'],
+    [porcelain.color, '#e0e5ed', '#eef0f5', '#d2dbec'],
+    [titanium.color, '#626d80', '#738096', '#657596'],
+    [rim.color, '#cbe3ff', '#d8e4ff', '#a8baff'],
+    [bounce.color, '#627cbd', '#718bc8', '#6479bf'],
   ]
   const paletteStops = paletteInputs.map(([target, a, b, c]) => ({ target, warm: new THREE.Color(a), apricot: new THREE.Color(b), dusk: new THREE.Color(c) }))
   const settings = [
-    { radius: 2.56, breadth: 0.46, depth: 0.53, count: 3, tiltX: 0.79, tiltY: -0.63, twist: -0.44, speed: 0.43, magnification: 2.55, faces: [copper, copper, porcelain] },
-    { radius: 2.04, breadth: 0.31, depth: 0.43, count: 3, tiltX: -0.7, tiltY: 0.79, twist: 0.46, speed: -0.55, magnification: 2.0, faces: [porcelain, porcelain, titanium] },
-    { radius: 1.57, breadth: 0.28, depth: 0.37, count: 2, tiltX: 0.44, tiltY: 1.15, twist: -0.15, speed: 0.74, magnification: 1.63, faces: [titanium, champagne] },
-    { radius: 1.19, breadth: 0.22, depth: 0.26, count: 3, tiltX: -0.87, tiltY: -0.3, twist: -0.69, speed: -0.65, magnification: 1.4, faces: [copper, tangerine, graphite] },
+    { radius: 2.48, breadth: 0.54, depth: 0.48, count: 2, tiltX: 0.79, tiltY: -0.63, twist: -0.44, speed: 0.31, magnification: 2.55, faces: [graphite, silver] },
+    { radius: 1.85, breadth: 0.43, depth: 0.45, count: 2, tiltX: -0.7, tiltY: 0.79, twist: 0.46, speed: -0.39, magnification: 2.0, faces: [porcelain, silver] },
+    { radius: 1.25, breadth: 0.32, depth: 0.34, count: 2, tiltX: 0.44, tiltY: 1.15, twist: -0.15, speed: 0.48, magnification: 1.63, faces: [titanium, graphite] },
   ]
 
   const rings = settings.map((spec, level) => {
@@ -234,72 +229,33 @@ export function createOrbitalWorld(renderer: THREE.WebGLRenderer) {
       group.add(piece)
       const step = turn / spec.count
       const angle = step * i
-      const halfSweep = step / 2 - (level === 0 ? 0.105 : 0.075)
+      const halfSweep = step / 2 - 0.045
       const start = angle - halfSweep
       const end = angle + halfSweep
-      const body = sector(spec.radius, spec.breadth, spec.depth, start, end, spec.depth * 0.135)
+      const body = sector(spec.radius, spec.breadth, spec.depth, start, end, spec.depth * 0.34)
       const casting = new THREE.Mesh(body, spec.faces[i])
       casting.castShadow = casting.receiveShadow = true
       piece.add(casting)
-      // Fine ridges around the sidewall and the asymmetric index cuts make rotation readable.
-      const ridges = [-0.17, 0.17].map((h) => sector(spec.radius + spec.breadth * 0.5, 0.016, 0.018, start + 0.025, end - 0.025, 0.004).translate(0, 0, spec.depth * h))
-      const engraved = mergeGeometries(ridges)
-      ridges.forEach((g) => g.dispose())
-      piece.add(new THREE.Mesh(engraved, level === 0 ? champagne : graphite))
-
-      const marks: THREE.BufferGeometry[] = Array.from({ length: level === 0 ? 11 : 7 }, (_, tick) => {
-        const a = start + 0.12 + tick * (level === 0 ? 0.036 : 0.047)
-        const length = spec.breadth * (tick % 5 === 0 ? 0.63 : 0.36)
-        const r = spec.radius + (spec.breadth - length) * 0.27
-        const geometry = new THREE.BoxGeometry(length, 0.018, 0.009)
-        geometry.rotateZ(a).translate(Math.cos(a) * r, Math.sin(a) * r, spec.depth / 2 + 0.001)
-        return geometry
-      })
-      const fasteners = [end - 0.14, end - 0.25].map((a) => {
-        const radius = spec.breadth * 0.125
-        const bolt = new THREE.CylinderGeometry(radius, radius * 0.8, 0.014, 16).rotateX(Math.PI / 2)
-        return bolt.translate(Math.cos(a) * spec.radius, Math.sin(a) * spec.radius, spec.depth / 2 + 0.002)
-      })
-      marks.push(...fasteners)
-      const etched = mergeGeometries(marks)
-      marks.forEach((g) => g.dispose())
-      piece.add(new THREE.Mesh(etched, spec.faces[i] === titanium || spec.faces[i] === graphite ? champagne : graphite))
       return { piece, x: Math.cos(angle), y: Math.sin(angle), phase: angle + level }
     })
     return { group, spec, modules }
   })
 
-  // Nine lathed, stepped fins turn the hub into a fluted rotor when the gimbals expose it.
+  // A continuous polished core and one blue inlay keep the silhouette calm.
   const core = new THREE.Group()
   main.add(core)
-  const coreRadius = 0.88
-  const hub = new THREE.Mesh(new THREE.SphereGeometry(coreRadius * 0.92, 40, 24), graphite)
-  hub.receiveShadow = true
+  const hub = new THREE.Mesh(new THREE.SphereGeometry(0.68, 48, 32), silver)
+  hub.scale.set(0.94, 1.08, 0.94)
+  hub.castShadow = hub.receiveShadow = true
   core.add(hub)
-  const fins = 9
-  for (let i = 0; i < fins; i++) {
-    const y = mix(-0.78, 0.78, i / (fins - 1))
-    const radiusAt = (height: number) => Math.sqrt(Math.max(0.02, coreRadius ** 2 - height ** 2))
-    const half = 0.047
-    const profile = [
-      [radiusAt(y - half) * 0.89, y - half],
-      [radiusAt(y - half) - 0.017, y - half],
-      [radiusAt(y - half + 0.016), y - half + 0.016],
-      [radiusAt(y + half - 0.016), y + half - 0.016],
-      [radiusAt(y + half) - 0.017, y + half],
-      [radiusAt(y + half) * 0.89, y + half],
-    ].map(([r, h]) => new THREE.Vector2(r, h))
-    const fin = new THREE.Mesh(new THREE.LatheGeometry(profile, 64), i === 4 ? ignition : i === 0 || i === 8 ? champagne : tangerine)
-    fin.castShadow = fin.receiveShadow = true
-    core.add(fin)
-  }
-  // Initially stowed behind the rotor, these bearing races telescope out during the dolly.
-  const races = [1.3, 1.16, 1.03].map((magnification, i) => {
+  const inlay = new THREE.Mesh(new THREE.TorusGeometry(0.652, 0.025, 12, 96), accent)
+  inlay.rotation.x = Math.PI / 2
+  core.add(inlay)
+  // Two quiet inner bands unfold during the same scroll-driven dolly.
+  const races = [1.3, 1.16].map((magnification, i) => {
     const group = new THREE.Group()
-    const race = new THREE.Mesh(sector(1.26 - i * 0.11, 0.085, 0.11, 0, turn, 0.025), i % 2 ? copper : champagne)
-    const sleeve = new THREE.Mesh(sector(1.33 - i * 0.11, 0.18, 0.25, 0, turn, 0.038), graphite)
-    sleeve.position.z = -0.1
-    group.add(race, sleeve)
+    const race = new THREE.Mesh(sector(0.96 - i * 0.13, 0.09, 0.12, 0, turn, 0.04), i ? accent : silver)
+    group.add(race)
     main.add(group)
     return { group, magnification }
   })

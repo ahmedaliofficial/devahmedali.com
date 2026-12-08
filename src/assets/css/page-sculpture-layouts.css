@@ -1,0 +1,64 @@
+/* Editorial copy and the content that follows the scroll-driven opening scenes. */
+.sculpture-hero-description {
+  max-width: 490px;
+  margin-top: 26px;
+  color: var(--portfolio-muted);
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.sculpture-hero-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px 26px;
+  margin-top: 28px;
+}
+
+.sculpture-hero-actions .text-link {
+  min-height: 44px;
+}
+
+.sculpture-content-target {
+  scroll-margin-top: 110px;
+}
+
+.studio-about-detail,
+.studio-project-enquiry {
+  padding-block: 80px 96px;
+}
+
+.studio-profile-details-card {
+  margin-top: 0;
+}
+
+.studio-profile-details-card .studio-profile-name {
+  margin-top: 38px;
+}
+
+.studio-project-enquiry .studio-contact-direct {
+  max-width: 450px;
+  margin-top: 32px;
+}
+
+@media (max-width: 767px) {
+  .sculpture-hero-description {
+    margin-top: 20px;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  .sculpture-hero-actions {
+    gap: 10px 22px;
+    margin-top: 22px;
+  }
+
+  .studio-about-detail,
+  .studio-project-enquiry {
+    padding-block: 48px 64px;
+  }
+
+  .studio-project-enquiry .studio-contact-grid {
+    gap: 40px;
+  }
+}

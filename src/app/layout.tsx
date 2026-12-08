@@ -54,7 +54,7 @@ type RootLayoutProps = {
 
 const RootLayout = ({ children }: RootLayoutProps) => {
   return (
-    <html lang="en">
+    <html lang="en" data-scroll-behavior="smooth">
       <head>
         {/* AdSense wants its loader as a literal <script async src> between <head> and </head> on
             every page; that tag is what the site-verification crawler looks for. next/script cannot

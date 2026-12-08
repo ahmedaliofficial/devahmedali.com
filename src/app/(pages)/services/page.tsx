@@ -1,4 +1,5 @@
 import ContactCta from '@/components/ContactCta'
+import ScrollSculptureHero from '@/components/experience/ScrollSculptureHero'
 import ServiceExplorer from '@/components/portfolio/ServiceExplorer'
 import Arrow from '@/components/ui/Arrow'
 import { clientServices, getClientService } from '@/content/client-services'
@@ -45,38 +46,42 @@ export default async function ServicesPage({ searchParams }: ServicesPageProps) 
   return (
     <div className="studio-services-page">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
-      <section className="service-intro">
-        <div className="service-intro-grid container">
-          <div>
-            <p className="studio-page-kicker">
-              <span aria-hidden="true" /> From first idea to what’s next
-            </p>
-            <h1>
-              Built for
-              <br />
-              <em>your ambition.</em>
-            </h1>
-          </div>
-          <div className="service-intro-copy">
-            <p>Thoughtful websites. Useful products. Smarter workflows. One experienced partner to help founders, agencies and teams bring the right idea to life.</p>
-            <Link href="/contact" className="text-link">
-              Talk through your idea <Arrow diagonal />
-            </Link>
-          </div>
+      <ScrollSculptureHero variant="services" nextId="service-catalogue">
+        <p className="studio-page-kicker">
+          <span aria-hidden="true" /> From first idea to what’s next
+        </p>
+        <h1 className="studio-page-title">
+          Built for
+          <br />
+          <em>your ambition.</em>
+        </h1>
+        <p className="sculpture-hero-description">Thoughtful websites. Useful products. Smarter workflows. One experienced partner to help founders, agencies and teams bring the right idea to life.</p>
+        <div className="sculpture-hero-actions">
+          <Link href="/contact" className="text-link">
+            Talk through your idea <Arrow diagonal />
+          </Link>
         </div>
-      </section>
-      <section className="service-catalogue" aria-label="Explore development services">
+      </ScrollSculptureHero>
+      <section id="service-catalogue" className="service-catalogue sculpture-content-target" aria-label="Explore development services" data-motion-section="">
         <div className="container">
-          <div className="service-catalogue-topline">
+          <div className="service-catalogue-topline" data-motion-card="">
             <p className="service-kicker">{String(clientServices.length).padStart(2, '0')} ways I can help</p>
-            <p>Select a service to see what we can do together.</p>
+            <p>Product / Experience / Engineering</p>
+          </div>
+          <div className="service-catalogue-intro" data-motion-card="">
+            <h2>
+              The right pieces.
+              <br />
+              <em>One clear direction.</em>
+            </h2>
+            <p>Choose the part you need. We can focus on one problem or connect several disciplines around the same product.</p>
           </div>
           <ServiceExplorer key={initialService.slug} initialId={initialService.slug} />
         </div>
       </section>
-      <section className="service-engagements" aria-labelledby="engagement-heading">
+      <section className="service-engagements" aria-labelledby="engagement-heading" data-motion-section="">
         <div className="container">
-          <div className="service-section-heading">
+          <div className="service-section-heading" data-motion-card="">
             <div>
               <p className="service-kicker">Working together</p>
               <h2 id="engagement-heading">Start where you are.</h2>
@@ -85,7 +90,7 @@ export default async function ServicesPage({ searchParams }: ServicesPageProps) 
           </div>
           <div className="service-engagement-grid">
             {engagements.map((engagement) => (
-              <article key={engagement.number} className="service-engagement">
+              <article key={engagement.number} className="service-engagement" data-motion-card="">
                 <span>{engagement.number}</span>
                 <h3>{engagement.title}</h3>
                 <p>{engagement.description}</p>
@@ -94,15 +99,16 @@ export default async function ServicesPage({ searchParams }: ServicesPageProps) 
           </div>
         </div>
       </section>
-      <section className="service-faq" aria-labelledby="service-faq-heading">
+      <section className="service-faq" aria-labelledby="service-faq-heading" data-motion-section="">
         <div className="service-faq-grid container">
-          <div>
+          <div data-motion-card="">
             <p className="service-kicker">Before we begin</p>
             <h2 id="service-faq-heading">A few useful answers.</h2>
+            <p className="service-faq-note">A clear scope starts with an open conversation. Here are a few things that often come up.</p>
           </div>
           <div>
             {faqs.map((faq) => (
-              <details key={faq.question}>
+              <details key={faq.question} data-motion-card="">
                 <summary>
                   {faq.question}
                   <span aria-hidden="true">+</span>
