@@ -1,0 +1,170 @@
+/* Carry the homepage identity through the existing case studies, writing and forms. */
+:root {
+  --portfolio-ink: #17181c;
+  --portfolio-blue: #334dff;
+  --portfolio-muted: #666875;
+  --portfolio-line: #d7d7e2;
+  --portfolio-surface: #eeedf5;
+  --studio-lime: #c9d0ff;
+  --studio-paper: #eeedf5;
+  --studio-soft: #e4e5f0;
+  --color-primary: #334dff;
+  --color-body-bg: #eeedf5;
+  --color-default-900: #17181c;
+}
+
+.studio-button,
+.button-primary,
+.button-white,
+.studio-contact-button {
+  border-radius: 999px;
+  padding-inline: 24px;
+}
+.studio-button:hover,
+.button-primary:hover {
+  background: #334dff;
+  border-color: #334dff;
+}
+.studio-button-lime:hover,
+.button-white:hover {
+  background: #dce0ff;
+  border-color: #dce0ff;
+}
+.studio-status-dot {
+  background: #334dff;
+}
+.studio-profile,
+.studio-enquiry-panel,
+.studio-services-page .service-explorer,
+.studio-post-card {
+  border-radius: 14px;
+}
+.studio-profile {
+  background: #e2e4f3;
+}
+.studio-profile-details,
+.studio-principle-grid > div {
+  border-color: #cacddf;
+}
+.studio-principles,
+.studio-services-page .service-engagements {
+  background: #e4e5f0;
+}
+.studio-enquiry-panel,
+.studio-services-page .service-explorer,
+.studio-post-card {
+  background: #f9f9fd;
+}
+.studio-enquiry-panel input:not([name='company']),
+.studio-enquiry-panel select,
+.studio-enquiry-panel textarea {
+  background-color: #f0f0f7;
+  border-radius: 8px;
+}
+.studio-enquiry-panel .service-contact-selected {
+  background: #e9ecff;
+  color: #4e5675;
+}
+.studio-services-page .service-choice {
+  border-color: #3e4050;
+  color: #eeedf5;
+}
+.studio-services-page .service-choice-number {
+  color: #adaebb;
+}
+.studio-services-page .service-choice[aria-pressed='true'],
+.studio-services-page .service-choice:hover {
+  background: #2c3152;
+}
+.studio-writing-topic-links a,
+.studio-work-disciplines > span {
+  border-radius: 999px;
+}
+.studio-writing-topic-links a[aria-current='page'] > span {
+  color: #c9d0ff;
+}
+.studio-writing-topic-links a:not([aria-current='page']):hover {
+  background: #e3e7ff;
+  border-color: #bec7ef;
+}
+.studio-post-card:hover {
+  background: #e9ecfb;
+  border-color: #bac3ee;
+}
+.studio-writing nav[aria-label='Pagination'] > a,
+.studio-writing nav[aria-label='Pagination'] > span {
+  border-radius: 50%;
+}
+.studio-writing nav[aria-label='Pagination'] > span[aria-hidden='true'] {
+  color: #787a88;
+}
+
+/* The invitation and compact footer form one continuous closing section. */
+.studio-contact {
+  background: #14151b;
+  color: #eeedf5;
+}
+.studio-contact-topline {
+  border-color: #35363e;
+}
+.studio-contact .eyebrow,
+.studio-contact-availability {
+  color: #bebfcd;
+}
+.studio-contact h2 {
+  color: #eeedf5;
+  letter-spacing: -0.055em;
+}
+.studio-contact .studio-contact-copy > p {
+  color: #a9aab8;
+}
+.studio-contact-button {
+  background: #334dff;
+  color: #fff;
+}
+.studio-contact-button:hover {
+  background: #4b62ff;
+}
+.studio-call-link {
+  color: #eeedf5;
+  text-decoration-color: #6d7296;
+}
+.studio-call-link:hover {
+  text-decoration-color: #c9d0ff;
+}
+.studio-footer {
+  --portfolio-ink: #eeedf5;
+  --portfolio-muted: #a1a2b1;
+  --portfolio-line: #35363e;
+  --portfolio-blue: #a7b2ff;
+  background: #14151b;
+  color: #eeedf5;
+  border-top: 1px solid #35363e;
+}
+.studio-footer-wordmark .logo-wordmark {
+  font-weight: 600;
+  letter-spacing: -0.065em;
+}
+.studio-footer-links a:hover {
+  color: #c9d0ff;
+}
+.studio-footer a:focus-visible,
+.studio-footer button:focus-visible {
+  outline-color: #a7b2ff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .studio-button,
+  .button-primary,
+  .button-white,
+  .studio-contact-button,
+  .studio-post-card {
+    transition: none;
+  }
+  .studio-button:hover,
+  .button-primary:hover,
+  .button-white:hover,
+  .studio-contact-button:hover {
+    transform: none;
+  }
+}

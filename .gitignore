@@ -33,3 +33,6 @@ yarn-error.log*
 
 # run-skill driver artifacts (regenerated each run)
 .claude/skills/*/screenshots/
+
+# Local browser validation artifacts
+/test-results/

@@ -5,7 +5,7 @@ import { jsonLd } from '@/lib/schema'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 
-const ABOUT_DESCRIPTION = `Meet Ahmed Ali, a software architect, engineering lead and founder of TrackHRS with ${site.experience.words} of experience across FinTech, AI and SaaS.`
+const ABOUT_DESCRIPTION = `Meet Ahmed Ali, a software architect and engineering lead with ${site.experience.words} of experience building products across FinTech, AI and SaaS.`
 
 export const metadata: Metadata = {
   title: 'About',
@@ -54,7 +54,7 @@ export default function AboutPage() {
               <p>I&apos;m an independent developer, software architect and product partner. For {site.experience.words}, I&apos;ve been turning ambitious ideas into useful software across FinTech, AI and SaaS.</p>
               <p>From the first screen to the systems behind it, I bring the pieces together. I work with founders, agencies and teams who care about how their product feels and how well it works.</p>
               <p>
-                I also founded <Link href="/work/trackhrs">TrackHRS</Link>. Building my own product means I think beyond the code: onboarding, support, reliability and the small details that make people come back.
+                My work on <Link href="/work/trackhrs">TrackHRS</Link> connects the web experience, desktop app and backend services. I think beyond the code: onboarding, support, reliability and the small details that make people come back.
               </p>
             </div>
             <a href={site.socials.linkedin} target="_blank" rel="noreferrer" className="text-link studio-about-link">
@@ -79,8 +79,8 @@ export default function AboutPage() {
                 <dd>{site.experience.label} years building software</dd>
               </div>
               <div>
-                <dt>Also building</dt>
-                <dd>Founder of TrackHRS</dd>
+                <dt>Selected work</dt>
+                <dd>TrackHRS · Product engineering</dd>
               </div>
               <div>
                 <dt>Working together</dt>

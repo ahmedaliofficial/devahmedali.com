@@ -35,7 +35,7 @@ const FeaturedWork = () => {
 
         <Reveal className="border-default-200 mt-4 flex flex-col items-start gap-6 rounded-3xl border border-dashed bg-white p-6 md:flex-row md:items-center md:justify-between md:p-8">
           <p className="text-default-500 max-w-2xl text-base">
-            These four go deep. Behind them sit <span className="text-default-900 font-medium">500+ delivered projects</span>, covering ecommerce and CMS platforms, ERP integrations, AI chatbots and agents, automation and internal tools, across client work and products of my own.
+            These four go deep. Behind them sit <span className="text-default-900 font-medium">500+ delivered projects</span>, covering ecommerce and CMS platforms, ERP integrations, AI chatbots and agents, automation and internal tools.
           </p>
           <RollUpButton href="/work" label="See all case studies" variant="outline" icon="lucide:arrow-right" className="shrink-0" />
         </Reveal>

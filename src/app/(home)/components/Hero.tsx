@@ -52,7 +52,7 @@ const Hero = () => (
             <span className="bg-primary-2 absolute inline-flex size-full animate-ping rounded-full opacity-75" />
             <span className="bg-primary-2 relative inline-flex size-2 rounded-full" />
           </span>
-          <span className="text-white/80">Founder of TrackHRS · live on the market</span>
+          <span className="text-white/80">Websites, apps and AI · built for the real world</span>
         </motion.span>
 
         <h1 className="mt-5 max-w-4xl text-4xl leading-[1.1] font-medium tracking-tight text-white md:text-6xl lg:mt-7.5 lg:text-[84px]">

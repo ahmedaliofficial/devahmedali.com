@@ -2,7 +2,7 @@
 
 Personal portfolio and case-study site for Ahmed Ali, Software Architect & Engineering Lead (distributed systems, AI platforms, full-stack delivery).
 
-Built with Next.js 16 (App Router), React 19, TypeScript and Tailwind CSS v4.
+Built with Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, and Three.js.
 
 ## Running it
 
@@ -29,7 +29,11 @@ Project narratives and shared identity live in content files. Homepage compositi
 
 ### Portfolio presentation
 
-The homepage is intentionally short: a product-led introduction, selected work, three services, a working process and contact. Case-study pages keep architecture detail inside an expandable section. TrackHRS includes a seven-screen product gallery and a source-based mobile mockup. AgentX keeps its original public name and uses documentation-based mockups. Hysab Kytab uses official product artwork and clearly identifies the contribution as backend engineering.
+Scrolling unfolds four rings around a machined rotor as its lighting shifts from copper through plum to indigo. A drawn line follows the reader through the expanding reel, three projects and capabilities. After the tunnel reveals “What’s next?”, the camera continues inside TrackHRS, through a local journal, Kafka partitions, ingestion services, classifier workers and the reporting layer. Mouse-wheel input eases into the browser’s scroll position, and touch uses native scrolling. With reduced motion enabled, the 3D scenes hold still between gestures. [Experience design notes](docs/experience-design.md)
+
+Case-study pages keep architecture detail inside an expandable section. TrackHRS includes a seven-screen product gallery and a source-based mobile mockup. AgentX keeps its original public name and uses documentation-based mockups. Hysab Kytab uses official product artwork and clearly identifies the contribution as backend engineering.
+
+Run `pnpm test:experience` against a running development server for browser checks (installed Google Chrome required). Screenshots are saved under `test-results/experience/`. The check includes WebGL, keyboard navigation, motion pause, responsive viewports, reduced motion, and static fallbacks.
 
 The contact form posts to the existing `/api/contact` route. Configure the Resend values from `.env.example` for delivery. If delivery fails, visitors can open their email application with their current form contents preserved. The browser form does not claim success unless the API confirms it.
 
@@ -152,7 +156,7 @@ src/
 
 Tailwind v4 is configured in CSS, not a JS config. Colors, fonts and spacing live in `src/assets/css/_config.css` under `@theme`. Change `--color-primary` there and it updates everywhere.
 
-Fonts: **Stack Sans Headline** for headings, **Google Sans Flex** for body.
+Font: **Inter**, loaded with `next/font` and self-hosted in the build. The experience uses lavender, cobalt, silver, and near-black; its shared palette overrides live in `src/assets/css/experience-pages.css`.
 
 ## SEO
 
@@ -183,9 +187,9 @@ Two details worth keeping if you touch it:
 To point a fork at a different property, change the id in `src/app/layout.tsx`. `/privacy-policy`
 names Google Analytics, lists what is recorded and links the opt-out add-on.
 
-## Known issue
+## Validation
 
-`pnpm lint` currently fails with a plugin error (`eslint-plugin-react` 7.37.5 is not compatible with ESLint 10). This came with the original template and is unrelated to the site code. Both `npx tsc --noEmit` and `pnpm build` type-check cleanly. Upgrading `eslint-config-next` / `eslint-plugin-react` will resolve it.
+`pnpm build`, `pnpm lint`, and `pnpm lint:content` pass. ESLint reports three existing warnings: the intentionally literal analytics script and two unused MDX destructuring variables. Browser checks run separately with `pnpm test:experience`.
 
 ## Google AdSense
 

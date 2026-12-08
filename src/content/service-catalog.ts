@@ -125,13 +125,13 @@ export const engagementModels: EngagementModel[] = [
   },
   {
     title: 'Project delivery',
-    description: 'End-to-end ownership from architecture through to production, scoped, built, deployed and handed over with documentation.',
+    description: 'End-to-end development from architecture through to production, scoped, built, deployed and handed over with documentation.',
     bestFor: 'A defined product or platform to ship',
     icon: 'lucide:rocket',
   },
   {
     title: 'Ongoing partner or full-time',
-    description: 'Embedded with your team as an architect or engineering lead, setting standards, mentoring engineers and owning technical direction.',
+    description: 'Embedded with your team as an architect or engineering lead, setting standards, mentoring engineers and guiding technical direction.',
     bestFor: 'A team that needs senior depth long term',
     icon: 'lucide:users',
   },

@@ -8,7 +8,7 @@ eyebrow: 'Expertise · NestJS'
 icon: 'simple-icons:nestjs'
 order: 9
 published: '2026-09-08'
-updated: '2026-09-08'
+updated: '2026-12-08'
 keywords: ['NestJS developer', 'NestJS developer Pakistan', 'Node.js developer Pakistan', 'Node.js developer Karachi', 'NestJS microservices', 'TypeScript backend developer', 'NestJS Kafka', 'BullMQ']
 stats:
   - { value: '8', label: 'NestJS microservices', description: 'Independently deployable domain services on TrackHRS' }
@@ -46,7 +46,7 @@ I do not use it for everything. The [TrackHRS](/work/trackhrs) auto-update serve
 
 ## Eight services on one platform
 
-TrackHRS, the time tracking and activity intelligence platform I founded, runs eight NestJS microservices behind REST and gRPC boundaries: a user service for auth, organisations, leave and payroll; an activity service for ingestion and classification orchestration; an activity provider for read and statistics APIs; a projects manager aggregating task durations; plans and billing; notifications; and a storage producer for the screenshot and artefact upload pipeline to S3-compatible storage and Cloudflare R2.
+My TrackHRS work includes NestJS services behind REST and gRPC boundaries: a user service for auth, organisations, leave and payroll; an activity service for ingestion and classification orchestration; an activity provider for read and statistics APIs; a projects manager connecting work and client workflows; plans and billing; notifications; and a storage producer for the screenshot and artefact upload pipeline to S3-compatible storage and Cloudflare R2.
 
 Each is independently deployable in Docker on Kubernetes, with Jenkins running CI. They share a Kafka cluster, a Redis cluster and a MongoDB replica set, and nothing time-sensitive shares a path with anything slow.
 

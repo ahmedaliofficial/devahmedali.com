@@ -8,7 +8,7 @@ eyebrow: 'Expertise · Architecture'
 icon: 'lucide:drafting-compass'
 order: 1
 published: '2026-09-08'
-updated: '2026-09-08'
+updated: '2026-12-08'
 keywords: ['software architect Karachi', 'software architect Pakistan', 'remote software architect', 'microservices architect', 'event-driven architecture consultant', 'system design consultant', 'architecture audit']
 stats:
   - { value: '100K+', label: 'Events per day', description: 'Kafka pipelines running in production' }
@@ -27,7 +27,7 @@ faq:
       A written design your team can act on: service boundaries, data flow, the failure path for each critical step, and the trade-offs behind every major choice. For an existing system it is a prioritised list of findings with effort estimates rather than a rewrite proposal.
   - question: 'Which industries have you designed systems for?'
     answer: >-
-      FinTech platforms delivered to digital banks, a founder-built SaaS with a native desktop agent, real-time AI safety monitoring, a multi-agent code generation platform, and several hundred ecommerce, CMS and ERP deliveries.
+      FinTech platforms for financial institutions, a SaaS workspace with a native desktop application, real-time AI safety monitoring, a multi-agent code generation platform, and several hundred ecommerce, CMS and ERP deliveries.
   - question: 'Do you still write code as an architect?'
     answer: >-
       Yes. I believe an architect who cannot build the hardest part of the design should not be drawing it. On TrackHRS I wrote the Rust desktop agent and the NestJS services myself; on the FinTech platform I built the Golang core services on the critical path.
@@ -62,7 +62,7 @@ None of that is exotic. What made it work was deciding early which engine owned 
 
 ## Designing the failure path first
 
-TrackHRS is a distributed time tracking and activity intelligence platform I founded and architected end to end: a Rust desktop agent, two Next.js web applications and eight NestJS microservices. The interesting engineering is the path between a keystroke on someone's laptop and a number a manager is willing to trust. That path has to stay accurate when the network drops, stay fast when traffic spikes, and never double-count an event because two replicas processed it at once.
+My architecture and engineering work on TrackHRS spans a Rust desktop application, Next.js web experiences and NestJS backend services. The interesting engineering is the path between an activity event on someone's laptop and a number a manager is willing to trust. That path has to stay accurate when the network drops, stay fast when traffic spikes, and avoid double-counting when events are retried or processed across replicas.
 
 So each failure mode got a specific mechanism rather than a hope. Events buffer locally in SQLite when the agent is offline. Kafka decouples ingestion from everything downstream so a slow consumer can never slow down capture. A Redis deduplication key makes processing safe across replicas. A batch service collects up to 100 items or a five-second window before writing, giving up to 100 times fewer immediate database writes on the hot path. Classification runs as a BullMQ background job against an isolated FastAPI service, and when that fails it falls through a circuit breaker, exponential retry and a dead-letter collection that a distributed cron reprocesses exactly once.
 

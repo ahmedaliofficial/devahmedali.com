@@ -17,7 +17,7 @@ export const projectPresentation: Record<
     image: '/images/work/trackhrs-mockup.webp',
     alt: 'TrackHRS work dashboard and project board presented in a laptop mockup',
     caption: 'Product mockup based on TrackHRS documentation. Demo workspace shown.',
-    outcome: 'Founder · Product, architecture & engineering',
+    outcome: 'Product engineering & architecture',
     color: '#e9efff',
   },
   'hysab-kytab': {

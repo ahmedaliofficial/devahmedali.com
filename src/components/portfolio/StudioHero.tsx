@@ -29,7 +29,7 @@ export default function StudioHero() {
           <div className="portfolio-hero-description">
             <p>I help founders and agencies turn ambitious briefs into websites, apps, and useful AI. Thoughtful from the first idea to the final detail.</p>
             <span>
-              {site.experience.label} years building software <span aria-hidden="true">·</span> Founder of TrackHRS
+              {site.experience.label} years building software <span aria-hidden="true">·</span> Product engineering & architecture
             </span>
           </div>
           <div className="portfolio-hero-actions">
@@ -46,7 +46,7 @@ export default function StudioHero() {
         </div>
 
         <div className="portfolio-hero-projects" aria-label="A preview of selected projects">
-          <Link href="/work/trackhrs" className="portfolio-hero-project portfolio-hero-project-main" aria-label="Explore TrackHRS: founder, product and engineering">
+          <Link href="/work/trackhrs" className="portfolio-hero-project portfolio-hero-project-main" aria-label="Explore TrackHRS: product engineering and architecture">
             <figure>
               <div className="portfolio-hero-project-image portfolio-hero-project-trackhrs">
                 <div className="portfolio-hero-product-mark" aria-hidden="true">
@@ -57,7 +57,7 @@ export default function StudioHero() {
               <figcaption>
                 <div>
                   <strong>TrackHRS</strong>
-                  <span>Founder · Product & engineering</span>
+                  <span>Product engineering & architecture</span>
                 </div>
                 <Arrow diagonal />
               </figcaption>

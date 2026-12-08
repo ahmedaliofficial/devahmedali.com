@@ -25,7 +25,7 @@ const engagements = [
 
 const faqs = [
   { question: 'Can we start with a small piece of work?', answer: 'Yes. We can begin with a review, a prototype or one clearly defined feature, then decide on the next step together.' },
-  { question: 'Can you work with our existing team?', answer: 'Yes. I can own a project or join your team as a software architect and engineering lead. We will agree on responsibilities and how we communicate before starting.' },
+  { question: 'Can you work with our existing team?', answer: 'Yes. I can build a project end to end or join your team as a software architect and engineering lead. We will agree on responsibilities and how we communicate before starting.' },
   { question: 'What if my project needs several services?', answer: 'That is common. A SaaS product might need a website, payments and an AI assistant. Tell me about the overall goal and we can shape one plan around it.' },
   { question: 'How much will my project cost?', answer: 'The scope, existing system and timeline determine the cost. Share a short brief and we can discuss a suitable approach before committing to the work.' },
 ]

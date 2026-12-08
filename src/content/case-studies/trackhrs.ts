@@ -4,17 +4,17 @@ export const trackhrs: CaseStudy = {
   slug: 'trackhrs',
   meta: {
     title: 'TrackHRS: projects, clients, time & people',
-    description: 'Founder and architect of TrackHRS: a connected workspace for projects, CRM, time tracking, invoicing and HR, built from desktop capture to backend services.',
+    description: 'Product engineering and architecture for TrackHRS: a connected workspace for projects, CRM, time tracking, invoicing and HR, from desktop capture to backend services.',
   },
   hero: {
-    eyebrow: 'Founder · Product & Engineering',
+    eyebrow: 'Product Engineering & Architecture',
     title: 'TrackHRS',
     subtitle: 'One workspace for projects, clients, time and people. Designed and built from the desktop tracker to the web platform and the services behind it.',
-    role: 'Founder & Lead Architect',
+    role: 'Product Engineering & Architecture',
     links: [{ label: 'Visit trackhrs.com', href: 'https://trackhrs.com', icon: 'lucide:external-link' }],
   },
   stats: [
-    { value: 'End to end', label: 'Product ownership', description: 'Architecture, desktop capture, web experience and backend services' },
+    { value: 'End to end', label: 'Product development', description: 'Architecture, desktop capture, web experience and backend services' },
     { value: 'Connected', label: 'Team operations', description: 'Projects, CRM, time, invoices and HR in one workspace' },
     { value: 'Async', label: 'Processing architecture', description: 'Offline buffering, event queues and background classification' },
   ],

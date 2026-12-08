@@ -1,0 +1,103 @@
+/* Captions float over the existing camera. The optical journey stays in the same canvas. */
+.interior-story {
+  position: absolute;
+  left: clamp(24px, 5vw, 88px);
+  bottom: clamp(36px, 9svh, 104px);
+  z-index: 2;
+  pointer-events: none;
+  width: min(38vw, 490px);
+  color: #faf7f1;
+  opacity: var(--interior-copy, 0);
+  text-shadow: 0 2px 15px #060918;
+}
+.flight-fallback {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: #111321;
+}
+.film-screen:has(.interior-story)::before {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(30deg, rgba(3, 7, 20, 0.88), rgba(3, 7, 20, 0.52) 21%, transparent 50%);
+  opacity: var(--interior-scrim, 0);
+}
+.interior-context,
+.interior-tech {
+  font-family: var(--font-mono, ui-monospace), Consolas, monospace;
+  font-size: clamp(10px, 0.8vw, 13px);
+  line-height: 1.35;
+}
+.interior-context {
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+}
+.interior-context span {
+  color: #b3b6d2;
+}
+.experience-page .interior-note h3 {
+  color: inherit;
+  font-size: clamp(30px, 3.8vw, 68px);
+  font-weight: 480;
+  line-height: 1.02;
+  letter-spacing: -0.055em;
+  margin: 0.25em 0;
+}
+.interior-detail {
+  max-width: 39ch;
+  font-size: clamp(14px, 1.04vw, 20px);
+  letter-spacing: -0.015em;
+  line-height: 1.45;
+}
+.interior-tech {
+  margin-top: 1em;
+  color: #d2daed;
+}
+.film-text-story {
+  padding: 64px 5vw;
+  background: #121522;
+  color: #f7f4ef;
+}
+.film-text-story h2 {
+  font-size: clamp(32px, 5vw, 62px);
+  line-height: 1.05;
+}
+.film-text-story li {
+  max-width: 58ch;
+  margin-top: 1em;
+  line-height: 1.5;
+}
+@media (max-width: 700px) {
+  .interior-story {
+    width: min(76vw, 420px);
+    left: 6vw;
+    bottom: 8svh;
+  }
+  .interior-tech {
+    margin-top: 0.65em;
+  }
+  .film-screen:has(.interior-story)::before {
+    background: linear-gradient(0deg, #080c18f0, rgba(8, 12, 24, 0.68) 19%, transparent 52%);
+  }
+}
+@media (max-height: 500px) {
+  .interior-story {
+    bottom: 7svh;
+    width: min(53vw, 460px);
+  }
+  .experience-page .interior-note h3 {
+    font-size: clamp(25px, 3vw, 35px);
+  }
+  .interior-detail {
+    font-size: 13px;
+  }
+  .interior-tech {
+    display: none;
+  }
+}
